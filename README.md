@@ -1,6 +1,6 @@
-# [Project Title]
+# Who's Right About the Box Office?
 
-ISA 401 Final Project, Fall 2026, Team [number], Section [A or B]
+ISA 401 Final Project, Fall 2026, Team 14, Section B
 
 <!--
 How to use this template (delete this comment block once your team is set up):
@@ -21,15 +21,15 @@ Never commit API keys. Keep them in a .Renviron file in this folder (already in 
 
 | Item | Link |
 |---|---|
-| Dashboard (Tableau Public or Power BI) | [link] |
-| Recorded technical presentation (YouTube, unlisted) | [link] |
+| Dashboard (Tableau Public) | [link] |
+| Recorded technical presentation | [link] |
 | This repository | [link] |
 
 ## Team
 
 | Member | What I built | Portfolio project entry |
 |---|---|---|
-| [First Last] | [for example: the API pulls and the merge] | [https://USERNAME.github.io/portfolio/#...] |
+| Seth Law | [for example: the API pulls and the merge] | [https://USERNAME.github.io/portfolio/#...] |
 | [First Last] | [ ] | [ ] |
 | [First Last] | [ ] | [ ] |
 
@@ -39,9 +39,10 @@ and of their `business_intelligence` README with skills they used in this projec
 
 ## The Question
 
-[The research question or business problem, in one or two sentences.]
-
-[Why it matters, and what makes it interesting or new compared with analyzing an existing dataset.]
+Where do critics and audiences disagree most (by studio, genre, or release year) and does that disagreement predict box-office performance?
+It matters because studios and viewers only review scores but critics and audiences can often disagree. So knowing where the gap is the largest and if it can predict
+box-office returns can help with marketing and release decisions. What is new is that since no existing data set explains why critics and audiences disagree, so we
+had to build one that does.
 
 ## Data Sources
 
