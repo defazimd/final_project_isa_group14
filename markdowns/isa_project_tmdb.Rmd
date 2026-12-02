@@ -1,0 +1,200 @@
+---
+title: "tmdb_acquisition_isa"
+author: "Mia DeFazio"
+date: "2026-11-30"
+output: 
+html_document:
+    toc: true
+    toc_float: true
+    number_sections: true
+    code_download: true
+    code_folding: show
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## R Markdown
+
+
+## API Setup and Authentication
+I loaded the necessary R packages and securely accessed my TMDB API token using the .Renviron file.
+
+```{r}
+library(tidyverse)
+library(httr2)
+library(jsonlite)
+library(here)
+```
+```{r}
+readRenviron("~/.Renviron")
+```
+
+## Initial Data Acqusition
+
+Using the TBDM API, I collected 20 popular English-language movies released in 2025 and then I converted the JSON response into a structured dataset. 
+```{r}
+movies_raw <- httr2::request("https://api.themoviedb.org/3/discover/movie") |>
+  httr2::req_headers(Authorization = paste("Bearer", Sys.getenv("TMDB_TOKEN"))) |>
+  httr2::req_url_query(
+    primary_release_year = 2025,
+    sort_by = "popularity.desc",
+    include_adult = "false",
+    with_original_language = "en",
+    page = 1) |>
+  
+  httr2::req_perform() |>
+  httr2::resp_body_string() |>
+  jsonlite::fromJSON()
+
+movies <- tibble::as_tibble(movies_raw$results)
+movies
+```
+
+## Data Cleaning
+
+I selected the variables that were relevant to our research question and removed unnecessary columns while retaining original variable names. 
+```{r}
+movies_cleaner <- movies |> dplyr::select(
+    id,
+    title,
+    genre_ids,
+    release_date,
+    popularity,
+    vote_average,
+    vote_count)
+
+movies_cleaner
+```
+
+## Exploratory Analysis
+
+I identified the five most popular and highest-rated movies to explore the relationship between movie popularity and user ratings. 
+```{r}
+movies_cleaner |>
+  dplyr::arrange(desc(popularity)) |>
+  head(5)
+
+movies_cleaner |>
+  dplyr::arrange(desc(vote_average)) |>
+  head(5)
+```
+
+
+## Testing the movie details API
+
+I tested a second API endpoint using the unique movie ID for War of the Worlds to look at its budget, revenues, genres, and the production comapanies. 
+
+```{r}
+movie_detail <- httr2::request(
+  "https://api.themoviedb.org/3/movie/755898"
+) |>
+  httr2::req_headers(
+    Authorization = paste(
+      "Bearer", Sys.getenv("TMDB_TOKEN")
+    )
+  ) |>
+  httr2::req_perform() |>
+  httr2::resp_body_string() |>
+  jsonlite::fromJSON()
+```
+
+```{r}
+movie_detail$title
+movie_detail$genres
+movie_detail$production_companies
+movie_detail$budget
+movie_detail$revenue
+```
+
+## Movie details data acqusition
+I repeated the API request for all of the 20 movies to collect additional information regarding their budget, revenues, genres, and the production companies.  
+
+```{r}
+movie_details <- purrr::map_dfr(movies_cleaner$id, function(id) {
+
+  result <- httr2::request(
+    paste0("https://api.themoviedb.org/3/movie/", id)
+  ) |>
+    httr2::req_headers(
+      Authorization = paste("Bearer", Sys.getenv("TMDB_TOKEN"))
+    ) |>
+    httr2::req_perform() |>
+    httr2::resp_body_string() |>
+    jsonlite::fromJSON()
+
+  tibble::tibble(
+    id = result$id,
+    title = result$title,
+    budget = result$budget,
+    revenue = result$revenue,
+    genres = paste(result$genres$name, collapse = ", "),
+    production_companies = paste(
+      result$production_companies$name, collapse = ", "
+    )
+  )
+})
+
+movie_details
+```
+
+## Combining the Datasets
+
+I combined the two TMDB datasets using their movie IDs
+and titles to create one complete dataset containing
+20 movies and 10 variables.
+
+```{r}
+tmdb_final <- movies_cleaner |>
+  dplyr::select(-genre_ids) |>
+  dplyr::left_join(
+    movie_details,
+    by = c("id", "title")
+  )
+
+tmdb_final
+```
+## Data Validation
+
+I checked the dataset for missing values, duplicate
+movie IDs, and zero values in budget and revenue.
+
+```{r}
+nrow(tmdb_final)
+
+colSums(is.na(tmdb_final))
+
+sum(duplicated(tmdb_final$id))
+```
+```{r}
+tmdb_final |>
+  dplyr::filter(budget == 0 | revenue == 0)
+```
+
+## Exporting the Final Dataset
+
+I exported the final dataset as a CSV file so it can
+be combined with the other data sources collected
+by my teammates.
+
+```{r}
+readr::write_csv(
+  tmdb_final,
+  here::here("data", "processed", "tmdb_movies.csv")
+)
+```
+
+## Validation Results:
+## The final TMDB dataset contains 20 observations and 20 variables, with each row representing an individual movie. Data validation confirmed that there were no duplicate movie IDs or missing values recorded as NA. However, three movies contained zero values for budget or revenue, which may indicate unavailable financial information. These movies were retained because their other characteristics remain relevant to our research question.
+
+## References
+
+- ISA 401 Class 08: API Acquisition
+- https://developer.themoviedb.org/reference/discover-movie
+- https://developer.themoviedb.org/reference/movie-details
+- https://httr2.r-lib.org/
+
+
+
+
