@@ -33,16 +33,17 @@ readRenviron("~/.Renviron")
 
 ## Initial Data Acqusition
 
-Using the TBDM API, I collected 20 popular English-language movies released in 2025 and then I converted the JSON response into a structured dataset. 
+Using the TMDB API, I collected 20 popular English-language movies released between 2021 and 2025. I converted the JSON response into a structured dataset.
 ```{r}
 movies_raw <- httr2::request("https://api.themoviedb.org/3/discover/movie") |>
   httr2::req_headers(Authorization = paste("Bearer", Sys.getenv("TMDB_TOKEN"))) |>
   httr2::req_url_query(
-    primary_release_year = 2025,
-    sort_by = "popularity.desc",
-    include_adult = "false",
-    with_original_language = "en",
-    page = 1) |>
+  primary_release_date.gte = "2021-01-01",
+  primary_release_date.lte = "2025-12-31",
+  sort_by = "popularity.desc",
+  include_adult = "false",
+  with_original_language = "en",
+  page = 1) |>
   
   httr2::req_perform() |>
   httr2::resp_body_string() |>
@@ -155,6 +156,19 @@ tmdb_final <- movies_cleaner |>
 
 tmdb_final
 ```
+## Movie Distribution by Release Year
+
+I counted the number of movies released each year to understand the distribution of movies in our dataset.
+
+```{r}
+tmdb_final |>
+  dplyr::mutate(
+    release_year = substr(release_date, 1, 4)
+  ) |>
+  dplyr::count(release_year)
+```
+
+
 ## Data Validation
 
 I checked the dataset for missing values, duplicate
@@ -186,7 +200,7 @@ readr::write_csv(
 ```
 
 ## Validation Results:
-## The final TMDB dataset contains 20 observations and 20 variables, with each row representing an individual movie. Data validation confirmed that there were no duplicate movie IDs or missing values recorded as NA. However, three movies contained zero values for budget or revenue, which may indicate unavailable financial information. These movies were retained because their other characteristics remain relevant to our research question.
+The final TMDB dataset contains 20 observations and 10 variables, with each row representing an individual movie. Data validation confirmed that there were no duplicate movie IDs or missing values recorded as NA. However, two movies contained zero values for budget or revenue, which may indicate unavailable financial information. These movies were retained because their other characteristics remain relevant to our research question.
 
 ## References
 
