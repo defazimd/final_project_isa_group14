@@ -1,0 +1,107 @@
+---
+title: "02 - Clean and Validate LLM Reception Data"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
+library(tidyverse)
+```
+
+## 1. Load Raw Extracted Dataset
+Reads `data/raw/llm_extracted_reception.csv` without converting `"NA"` CinemaScore strings into accidental missing values until explicitly parsed.
+
+```{r load-raw}
+raw_reception <- read_csv(
+  "data/raw/llm_extracted_reception.csv",
+  na = c("", "null"),
+  show_col_types = FALSE
+)
+
+glimpse(raw_reception)
+```
+
+## 2. Clean and Standardize Fields
+Creates standardized analytical variables for Tableau (numeric CinemaScore GPA equivalent, clean sentiment bucket, and standardized title join key).
+
+```{r clean-data}
+clean_reception <- raw_reception |>
+  mutate(
+    # Standardize join key to match API and web-scraped datasets
+    title_clean = str_to_lower(str_trim(title)),
+    
+    # Convert "NA" string in cinemascore to true NA
+    cinemascore = na_if(cinemascore, "NA"),
+    
+    # Convert CinemaScore letter grades to numeric scale (4.0 = A/A+, 3.7 = A-, 3.3 = B+, 3.0 = B)
+    cinemascore_numeric = case_when(
+      cinemascore %in% c("A+", "A") ~ 4.0,
+      cinemascore == "A-" ~ 3.7,
+      cinemascore == "B+" ~ 3.3,
+      cinemascore == "B"  ~ 3.0,
+      cinemascore == "B-" ~ 2.7,
+      cinemascore == "C+" ~ 2.3,
+      cinemascore == "C"  ~ 2.0,
+      TRUE ~ NA_real_
+    ),
+    
+    # Create clean categorical bucket for Tableau filters/color encoding
+    audience_sentiment_bucket = case_when(
+      str_detect(audience_reaction, "overwhelmingly positive") ~ "Overwhelmingly Positive",
+      str_detect(audience_reaction, "mixed") ~ "Mixed",
+      str_detect(audience_reaction, "negative|unreviewed") ~ "Negative / Unreviewed",
+      str_detect(audience_reaction, "positive|strong") ~ "Positive",
+      TRUE ~ "Other"
+    ),
+    
+    # Flag whether critics noted a flaw
+    has_critic_criticism = main_critic_criticism != "none noted"
+  )
+
+clean_reception |>
+  select(movie_id, title, year, cinemascore, cinemascore_numeric, audience_sentiment_bucket, mentions_audience_gap) |>
+  print(n = 20)
+```
+
+## 3. Data Validation & Anomaly Table
+Documents missing values, edge cases, and potential title mismatches for the project validation log.
+
+```{r validate-data}
+validation_flags <- clean_reception |>
+  mutate(
+    flag_missing_cinemascore = is.na(cinemascore),
+    flag_short_title_risk = nchar(title) <= 2,
+    flag_franchise_mismatch = str_detect(evidence_phrase, "not part of main Conjuring franchise"),
+    validation_note = case_when(
+      flag_franchise_mismatch ~ "Title mismatch: 2022 indie horror film, not mainline Conjuring franchise",
+      flag_short_title_risk ~ "Short title ('X'): verify join key does not collide with unrelated titles",
+      flag_missing_cinemascore ~ "No CinemaScore (streaming or limited theatrical release)",
+      TRUE ~ "Passed validation"
+    )
+  )
+
+# Summary table for README / Presentation Validation Slide
+validation_summary <- validation_flags |>
+  summarise(
+    total_rows = n(),
+    complete_praise = sum(!is.na(main_critic_praise)),
+    missing_cinemascore = sum(flag_missing_cinemascore),
+    audience_gap_flagged = sum(mentions_audience_gap, na.rm = TRUE),
+    title_mismatch_warnings = sum(flag_franchise_mismatch | flag_short_title_risk)
+  )
+
+print(validation_summary)
+
+# Inspect flagged rows specifically
+validation_flags |>
+  filter(validation_note != "Passed validation") |>
+  select(movie_id, title, year, validation_note)
+```
+
+## 4. Export Clean Table for Merging & Tableau
+Saves the cleaned reception dataset to `data/clean/`.
+
+```{r export-clean}
+dir.create("data/clean", showWarnings = FALSE, recursive = TRUE)
+write_csv(clean_reception, "data/clean/reception_clean.csv")
+```
