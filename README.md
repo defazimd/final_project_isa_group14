@@ -66,12 +66,16 @@ LLM extraction from text).
 
 Raw files go in `data/raw/`; the cleaned and merged files go in `data/processed/`.
 
+
 ## How to Reproduce
 
-1. R version: [4.x.x]. Packages: [list them, or point to the setup chunk that installs them].
-2. API keys: create a `.Renviron` file in this folder with these names (values are your own):
-   - `TMDB_TOKEN=`eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiIyOWM0ZWVjNThmN2Q5YTNmOTRjMzhmNDkyNjc0NzA4MiIsIm5iZiI6MTc5NjA1NDUzMC41MzIsInN1YiI6IjZiMGQ5ZTAyM2E4OWQzZDBkNzZkZjlhZiIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.XnqSMqU75lcG_qL0fKc7tfvcWQ4xfjJSlVrU1i82IZg
-3. Knit the four files in `markdowns/` in order, 01 to 04.
+1. **R Version:** R 4.6.1
+2. **Required Packages:** `tidyverse`, `httr2`, `jsonlite`, and `here`.
+3. **API Authentication:** Obtain your own TMDB API Read Access Token and create a `.Renviron` file in your home directory with the following environment variable:
+   - `TMDB_TOKEN=YOUR_TOKEN_HERE`
+4. Restart RStudio to load the environment variable.
+5. Run the TMDB acquisition R Markdown file to collect, clean, and validate the movie data.
+6. The processed dataset will be exported to `data/processed/tmdb_movies.csv`.
 
 ## The Final Dataset
 
