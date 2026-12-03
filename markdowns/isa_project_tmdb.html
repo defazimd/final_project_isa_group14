@@ -392,45 +392,48 @@ library(jsonlite)</code></pre>
 <p>Using the TMDB API, I collected 20 popular English-language movies
 released between 2021 and 2025. I converted the JSON response into a
 structured dataset.</p>
-<pre class="r"><code>movies_raw &lt;- httr2::request(&quot;https://api.themoviedb.org/3/discover/movie&quot;) |&gt;
-  httr2::req_headers(Authorization = paste(&quot;Bearer&quot;, Sys.getenv(&quot;TMDB_TOKEN&quot;))) |&gt;
-  httr2::req_url_query(
-  primary_release_date.gte = &quot;2021-01-01&quot;,
-  primary_release_date.lte = &quot;2025-12-31&quot;,
-  sort_by = &quot;popularity.desc&quot;,
-  include_adult = &quot;false&quot;,
-  with_original_language = &quot;en&quot;,
-  page = 1) |&gt;
-  
-  httr2::req_perform() |&gt;
-  httr2::resp_body_string() |&gt;
-  jsonlite::fromJSON()
+<pre class="r"><code>movies &lt;- purrr::map_dfr(2015:2025, function(year) {
 
-movies &lt;- tibble::as_tibble(movies_raw$results)
+  movies_raw &lt;- httr2::request(
+    &quot;https://api.themoviedb.org/3/discover/movie&quot;
+  ) |&gt;
+    httr2::req_headers(
+      Authorization = paste(&quot;Bearer&quot;, Sys.getenv(&quot;TMDB_TOKEN&quot;))
+    ) |&gt;
+    httr2::req_url_query(
+      primary_release_date.gte = paste0(year, &quot;-01-01&quot;),
+      primary_release_date.lte = paste0(year, &quot;-12-31&quot;),
+      sort_by = &quot;popularity.desc&quot;,
+      include_adult = &quot;false&quot;,
+      with_original_language = &quot;en&quot;,
+      page = 1
+    ) |&gt;
+    httr2::req_retry(max_tries = 3) |&gt;
+    httr2::req_perform() |&gt;
+    httr2::resp_body_string() |&gt;
+    jsonlite::fromJSON()
+
+  tibble::as_tibble(movies_raw$results)
+})
+
+movies &lt;- movies |&gt;
+  dplyr::distinct(id, .keep_all = TRUE)
+
 movies</code></pre>
-<pre><code>## # A tibble: 20 × 15
+<pre><code>## # A tibble: 220 × 15
 ##    adult backdrop_path   genre_ids     id title original_language original_title
 ##    &lt;lgl&gt; &lt;chr&gt;           &lt;list&gt;     &lt;int&gt; &lt;chr&gt; &lt;chr&gt;             &lt;chr&gt;         
-##  1 FALSE /iZLqwEwUViJdS… &lt;int [2]&gt; 7.56e5 War … en                War of the Wo…
-##  2 FALSE /eZ239CUp1d6Or… &lt;int [2]&gt; 6.93e5 Dune… en                Dune: Part Two
-##  3 FALSE /xS0g3s4blsiPm… &lt;int [2]&gt; 4.39e5 Dune  en                Dune          
-##  4 FALSE /bk1TitfD4YIGr… &lt;int [3]&gt; 6.96e5 The … en                The Hunger Ga…
-##  5 FALSE /iQFcwSGbZXMke… &lt;int [3]&gt; 6.35e5 Spid… en                Spider-Man: N…
-##  6 FALSE /lE7EAyNcpjfb2… &lt;int [1]&gt; 1.02e6 Conj… en                Conjuring: Th…
-##  7 FALSE /s94NjfKkcSczZ… &lt;int [3]&gt; 6.17e5 The … en                The Fantastic…
-##  8 FALSE /by8z9Fe8y7p4j… &lt;int [3]&gt; 5.34e5 Dead… en                Deadpool &amp; Wo…
-##  9 FALSE /neeNHeXjMF5fX… &lt;int [3]&gt; 8.73e5 Oppe… en                Oppenheimer   
-## 10 FALSE /rvtdN5XkWAfGX… &lt;int [3]&gt; 4.15e5 The … en                The Batman    
-## 11 FALSE /u8DU5fkLoM5tT… &lt;int [3]&gt; 8.35e4 Avat… en                Avatar: Fire …
-## 12 FALSE /rthMuZfFv4fqE… &lt;int [3]&gt; 9.86e5 Thun… en                Thunderbolts* 
-## 13 FALSE /lgotja3xMoJZb… &lt;int [5]&gt; 1.08e6 Zoot… en                Zootopia 2    
-## 14 FALSE /AdyJH8kDm8xT8… &lt;int [3]&gt; 4.53e5 Doct… en                Doctor Strang…
-## 15 FALSE /8VyTWJrNEyV2M… &lt;int [2]&gt; 1.08e6 Weap… en                Weapons       
-## 16 FALSE /sqkSVOijtdqP1… &lt;int [3]&gt; 1.23e6 Sinn… en                Sinners       
-## 17 FALSE /r7K6Xt0RX4Mw0… &lt;int [3]&gt; 5.67e5 Shan… en                Shang-Chi and…
-## 18 FALSE /4XM8DUTQb3lhL… &lt;int [3]&gt; 3.86e5 Fast… en                Fast X        
-## 19 FALSE /zTnAnYIn0Iv3c… &lt;int [2]&gt; 1.37e6 The … en                The Housemaid 
-## 20 FALSE /o375tDNib7tih… &lt;int [1]&gt; 7.60e5 X     en                X             
+##  1 FALSE /qVgLMRVNB5bHU… &lt;int [3]&gt; 131634 The … en                The Hunger Ga…
+##  2 FALSE /kIBK5SKwgqIIu… &lt;int [3]&gt;  99861 Aven… en                Avengers: Age…
+##  3 FALSE /uT895WNwm0aIJ… &lt;int [3]&gt;  76341 Mad … en                Mad Max: Fury…
+##  4 FALSE /jJKZaTBNenlFc… &lt;int [5]&gt; 150540 Insi… en                Inside Out    
+##  5 FALSE /lzMS0CI3FLQYC… &lt;int [3]&gt; 286217 The … en                The Martian   
+##  6 FALSE /hEQYZq2CDB2LS… &lt;int [3]&gt; 281957 The … en                The Revenant  
+##  7 FALSE /7IGKrY1f1KfwM… &lt;int [3]&gt; 216015 Fift… en                Fifty Shades …
+##  8 FALSE /udYOmbW1JEZjV… &lt;int [4]&gt; 158852 Tomo… en                Tomorrowland  
+##  9 FALSE /ikaRI4yMxKOje… &lt;int [2]&gt; 270303 It F… en                It Follows    
+## 10 FALSE /q7vmCCmyiHnuK… &lt;int [4]&gt; 150689 Cind… en                Cinderella    
+## # ℹ 210 more rows
 ## # ℹ 8 more variables: overview &lt;chr&gt;, popularity &lt;dbl&gt;, poster_path &lt;chr&gt;,
 ## #   release_date &lt;chr&gt;, softcore &lt;lgl&gt;, video &lt;lgl&gt;, vote_average &lt;dbl&gt;,
 ## #   vote_count &lt;int&gt;</code></pre>
@@ -450,29 +453,20 @@ names.</p>
     vote_count)
 
 movies_cleaner</code></pre>
-<pre><code>## # A tibble: 20 × 7
-##         id title       genre_ids release_date popularity vote_average vote_count
-##      &lt;int&gt; &lt;chr&gt;       &lt;list&gt;    &lt;chr&gt;             &lt;dbl&gt;        &lt;dbl&gt;      &lt;int&gt;
-##  1  755898 War of the… &lt;int [2]&gt; 2025-07-29         74.9         4.05       1228
-##  2  693134 Dune: Part… &lt;int [2]&gt; 2024-02-27         59.4         8.14       9108
-##  3  438631 Dune        &lt;int [2]&gt; 2021-09-15         51.0         7.79      16093
-##  4  695721 The Hunger… &lt;int [3]&gt; 2023-11-15         49.6         6.9        3942
-##  5  634649 Spider-Man… &lt;int [3]&gt; 2021-12-15         41.9         7.94      23671
-##  6 1022103 Conjuring:… &lt;int [1]&gt; 2022-09-13         34.8         4.3          30
-##  7  617126 The Fantas… &lt;int [3]&gt; 2025-07-23         40.4         6.92       4238
-##  8  533535 Deadpool &amp;… &lt;int [3]&gt; 2024-07-24         35.6         7.58       9927
-##  9  872585 Oppenheimer &lt;int [3]&gt; 2023-07-19         36.2         8.02      13029
-## 10  414906 The Batman  &lt;int [3]&gt; 2022-03-01         36.0         7.68      12994
-## 11   83533 Avatar: Fi… &lt;int [3]&gt; 2025-12-17         32.2         7.64       4762
-## 12  986056 Thunderbol… &lt;int [3]&gt; 2025-04-30         32.7         7.29       4381
-## 13 1084242 Zootopia 2  &lt;int [5]&gt; 2025-11-26         31.7         7.66       3734
-## 14  453395 Doctor Str… &lt;int [3]&gt; 2022-05-04         30.9         7.21      11218
-## 15 1078605 Weapons     &lt;int [2]&gt; 2025-08-04         27.9         7.25       4380
-## 16 1233413 Sinners     &lt;int [3]&gt; 2025-04-16         27.9         7.52       5652
-## 17  566525 Shang-Chi … &lt;int [3]&gt; 2021-09-01         29.3         7.47      11032
-## 18  385687 Fast X      &lt;int [3]&gt; 2023-05-17         27.9         6.96       6661
-## 19 1368166 The Housem… &lt;int [2]&gt; 2025-12-18         29.2         7.23       3417
-## 20  760104 X           &lt;int [1]&gt; 2022-03-17         28.5         6.69       4271</code></pre>
+<pre><code>## # A tibble: 220 × 7
+##        id title        genre_ids release_date popularity vote_average vote_count
+##     &lt;int&gt; &lt;chr&gt;        &lt;list&gt;    &lt;chr&gt;             &lt;dbl&gt;        &lt;dbl&gt;      &lt;int&gt;
+##  1 131634 The Hunger … &lt;int [3]&gt; 2015-11-18         31.8         6.9       13888
+##  2  99861 Avengers: A… &lt;int [3]&gt; 2015-04-22         33.2         7.28      25458
+##  3  76341 Mad Max: Fu… &lt;int [3]&gt; 2015-05-13         25.7         7.64      25045
+##  4 150540 Inside Out   &lt;int [5]&gt; 2015-06-17         26.6         7.91      24255
+##  5 286217 The Martian  &lt;int [3]&gt; 2015-09-30         24.1         7.71      22227
+##  6 281957 The Revenant &lt;int [3]&gt; 2015-12-25         18.0         7.54      20016
+##  7 216015 Fifty Shade… &lt;int [3]&gt; 2015-02-11         18.1         5.85      12662
+##  8 158852 Tomorrowland &lt;int [4]&gt; 2015-05-19         16.2         6.31       7606
+##  9 270303 It Follows   &lt;int [2]&gt; 2015-02-04         14.6         6.58       7299
+## 10 150689 Cinderella   &lt;int [4]&gt; 2015-03-06         16.3         6.83       7584
+## # ℹ 210 more rows</code></pre>
 </div>
 <div id="exploratory-analysis" class="section level2">
 <h2>Exploratory Analysis</h2>
@@ -484,22 +478,22 @@ explore the relationship between movie popularity and user ratings.</p>
 <pre><code>## # A tibble: 5 × 7
 ##       id title         genre_ids release_date popularity vote_average vote_count
 ##    &lt;int&gt; &lt;chr&gt;         &lt;list&gt;    &lt;chr&gt;             &lt;dbl&gt;        &lt;dbl&gt;      &lt;int&gt;
-## 1 755898 War of the W… &lt;int [2]&gt; 2025-07-29         74.9         4.05       1228
-## 2 693134 Dune: Part T… &lt;int [2]&gt; 2024-02-27         59.4         8.14       9108
-## 3 438631 Dune          &lt;int [2]&gt; 2021-09-15         51.0         7.79      16093
-## 4 695721 The Hunger G… &lt;int [3]&gt; 2023-11-15         49.6         6.9        3942
-## 5 634649 Spider-Man: … &lt;int [3]&gt; 2021-12-15         41.9         7.94      23671</code></pre>
+## 1 755898 War of the W… &lt;int [2]&gt; 2025-07-29         72.7         4.05       1228
+## 2 693134 Dune: Part T… &lt;int [2]&gt; 2024-02-27         64.0         8.14       9116
+## 3 438631 Dune          &lt;int [2]&gt; 2021-09-15         53.1         7.79      16102
+## 4 695721 The Hunger G… &lt;int [3]&gt; 2023-11-15         45.4         6.94       3947
+## 5 634649 Spider-Man: … &lt;int [3]&gt; 2021-12-15         44.0         7.94      23677</code></pre>
 <pre class="r"><code>movies_cleaner |&gt;
   dplyr::arrange(desc(vote_average)) |&gt;
   head(5)</code></pre>
 <pre><code>## # A tibble: 5 × 7
-##       id title         genre_ids release_date popularity vote_average vote_count
-##    &lt;int&gt; &lt;chr&gt;         &lt;list&gt;    &lt;chr&gt;             &lt;dbl&gt;        &lt;dbl&gt;      &lt;int&gt;
-## 1 693134 Dune: Part T… &lt;int [2]&gt; 2024-02-27         59.4         8.14       9108
-## 2 872585 Oppenheimer   &lt;int [3]&gt; 2023-07-19         36.2         8.02      13029
-## 3 634649 Spider-Man: … &lt;int [3]&gt; 2021-12-15         41.9         7.94      23671
-## 4 438631 Dune          &lt;int [2]&gt; 2021-09-15         51.0         7.79      16093
-## 5 414906 The Batman    &lt;int [3]&gt; 2022-03-01         36.0         7.68      12994</code></pre>
+##        id title        genre_ids release_date popularity vote_average vote_count
+##     &lt;int&gt; &lt;chr&gt;        &lt;list&gt;    &lt;chr&gt;             &lt;dbl&gt;        &lt;dbl&gt;      &lt;int&gt;
+## 1  324857 Spider-Man:… &lt;int [4]&gt; 2018-12-06         26.4         8.40      18357
+## 2  569094 Spider-Man:… &lt;int [4]&gt; 2023-05-31         27.4         8.34       9631
+## 3 1184918 The Wild Ro… &lt;int [4]&gt; 2024-09-12         23.4         8.30       6918
+## 4  299536 Avengers: I… &lt;int [3]&gt; 2018-04-25         42.6         8.25      33539
+## 5  299534 Avengers: E… &lt;int [3]&gt; 2019-04-24         40.2         8.25      29590</code></pre>
 </div>
 <div id="testing-the-movie-details-api" class="section level2">
 <h2>Testing the movie details API</h2>
@@ -567,29 +561,20 @@ production companies.</p>
 })
 
 movie_details</code></pre>
-<pre><code>## # A tibble: 20 × 6
-##         id title                      budget revenue genres production_companies
-##      &lt;int&gt; &lt;chr&gt;                       &lt;int&gt;   &lt;int&gt; &lt;chr&gt;  &lt;chr&gt;               
-##  1  755898 War of the Worlds          1   e7  0      Scien… Universal Pictures,…
-##  2  693134 Dune: Part Two             1.9 e8  7.15e8 Scien… Legendary Pictures  
-##  3  438631 Dune                       1.65e8  4.11e8 Scien… Legendary Pictures  
-##  4  695721 The Hunger Games: The Bal… 1   e8  3.37e8 Scien… Lionsgate, Color Fo…
-##  5  634649 Spider-Man: No Way Home    2   e8  1.92e9 Actio… Marvel Studios, Pas…
-##  6 1022103 Conjuring: The Beyond      0       0      Horror 7th Street Producti…
-##  7  617126 The Fantastic 4: First St… 2.98e8  5.22e8 Scien… Marvel Studios, Kev…
-##  8  533535 Deadpool &amp; Wolverine       5.57e8  1.34e9 Actio… Marvel Studios, Max…
-##  9  872585 Oppenheimer                1   e8  9.52e8 Drama… Syncopy, Universal …
-## 10  414906 The Batman                 1.85e8  7.73e8 Crime… 6th &amp; Idaho Motion …
-## 11   83533 Avatar: Fire and Ash       3.5 e8  1.49e9 Scien… 20th Century Studio…
-## 12  986056 Thunderbolts*              1.80e8  3.82e8 Actio… Marvel Studios, Kev…
-## 13 1084242 Zootopia 2                 1.5 e8  1.87e9 Adven… Walt Disney Animati…
-## 14  453395 Doctor Strange in the Mul… 2.95e8  9.56e8 Fanta… Marvel Studios, Kev…
-## 15 1078605 Weapons                    3.8 e7  2.70e8 Horro… Subconscious, Verti…
-## 16 1233413 Sinners                    9.5 e7  3.80e8 Horro… Warner Bros. Pictur…
-## 17  566525 Shang-Chi and the Legend … 1.5 e8  4.32e8 Actio… Marvel Studios      
-## 18  385687 Fast X                     3.4 e8  7.05e8 Actio… Universal Pictures,…
-## 19 1368166 The Housemaid              3.5 e7  4.00e8 Myste… Lionsgate, Media Ca…
-## 20  760104 X                          1   e6  1.47e7 Horror A24, Little Lamb Pr…</code></pre>
+<pre><code>## # A tibble: 220 × 6
+##        id title                       budget revenue genres production_companies
+##     &lt;int&gt; &lt;chr&gt;                        &lt;int&gt;   &lt;dbl&gt; &lt;chr&gt;  &lt;chr&gt;               
+##  1 131634 The Hunger Games: Mockingj… 1.6 e8  6.53e8 Actio… Lionsgate, Color Fo…
+##  2  99861 Avengers: Age of Ultron     2.35e8  1.41e9 Actio… Marvel Studios      
+##  3  76341 Mad Max: Fury Road          1.5 e8  3.79e8 Actio… Warner Bros. Pictur…
+##  4 150540 Inside Out                  1.75e8  8.58e8 Anima… Pixar               
+##  5 286217 The Martian                 1.08e8  6.31e8 Scien… Genre Films, TSG En…
+##  6 281957 The Revenant                1.35e8  5.33e8 Weste… Monarchy Enterprise…
+##  7 216015 Fifty Shades of Grey        4   e7  5.70e8 Drama… Universal Pictures,…
+##  8 158852 Tomorrowland                1.9 e8  2.09e8 Adven… Walt Disney Picture…
+##  9 270303 It Follows                  2.3 e6  2.34e7 Horro… Two Flints, Norther…
+## 10 150689 Cinderella                  9.5 e7  5.44e8 Roman… Walt Disney Picture…
+## # ℹ 210 more rows</code></pre>
 </div>
 <div id="combining-the-datasets" class="section level2">
 <h2>Combining the Datasets</h2>
@@ -603,29 +588,20 @@ create one complete dataset containing 20 movies and 10 variables.</p>
   )
 
 tmdb_final</code></pre>
-<pre><code>## # A tibble: 20 × 10
-##         id title  release_date popularity vote_average vote_count budget revenue
-##      &lt;int&gt; &lt;chr&gt;  &lt;chr&gt;             &lt;dbl&gt;        &lt;dbl&gt;      &lt;int&gt;  &lt;int&gt;   &lt;int&gt;
-##  1  755898 War o… 2025-07-29         74.9         4.05       1228 1   e7  0     
-##  2  693134 Dune:… 2024-02-27         59.4         8.14       9108 1.9 e8  7.15e8
-##  3  438631 Dune   2021-09-15         51.0         7.79      16093 1.65e8  4.11e8
-##  4  695721 The H… 2023-11-15         49.6         6.9        3942 1   e8  3.37e8
-##  5  634649 Spide… 2021-12-15         41.9         7.94      23671 2   e8  1.92e9
-##  6 1022103 Conju… 2022-09-13         34.8         4.3          30 0       0     
-##  7  617126 The F… 2025-07-23         40.4         6.92       4238 2.98e8  5.22e8
-##  8  533535 Deadp… 2024-07-24         35.6         7.58       9927 5.57e8  1.34e9
-##  9  872585 Oppen… 2023-07-19         36.2         8.02      13029 1   e8  9.52e8
-## 10  414906 The B… 2022-03-01         36.0         7.68      12994 1.85e8  7.73e8
-## 11   83533 Avata… 2025-12-17         32.2         7.64       4762 3.5 e8  1.49e9
-## 12  986056 Thund… 2025-04-30         32.7         7.29       4381 1.80e8  3.82e8
-## 13 1084242 Zooto… 2025-11-26         31.7         7.66       3734 1.5 e8  1.87e9
-## 14  453395 Docto… 2022-05-04         30.9         7.21      11218 2.95e8  9.56e8
-## 15 1078605 Weapo… 2025-08-04         27.9         7.25       4380 3.8 e7  2.70e8
-## 16 1233413 Sinne… 2025-04-16         27.9         7.52       5652 9.5 e7  3.80e8
-## 17  566525 Shang… 2021-09-01         29.3         7.47      11032 1.5 e8  4.32e8
-## 18  385687 Fast X 2023-05-17         27.9         6.96       6661 3.4 e8  7.05e8
-## 19 1368166 The H… 2025-12-18         29.2         7.23       3417 3.5 e7  4.00e8
-## 20  760104 X      2022-03-17         28.5         6.69       4271 1   e6  1.47e7
+<pre><code>## # A tibble: 220 × 10
+##        id title   release_date popularity vote_average vote_count budget revenue
+##     &lt;int&gt; &lt;chr&gt;   &lt;chr&gt;             &lt;dbl&gt;        &lt;dbl&gt;      &lt;int&gt;  &lt;int&gt;   &lt;dbl&gt;
+##  1 131634 The Hu… 2015-11-18         31.8         6.9       13888 1.6 e8  6.53e8
+##  2  99861 Avenge… 2015-04-22         33.2         7.28      25458 2.35e8  1.41e9
+##  3  76341 Mad Ma… 2015-05-13         25.7         7.64      25045 1.5 e8  3.79e8
+##  4 150540 Inside… 2015-06-17         26.6         7.91      24255 1.75e8  8.58e8
+##  5 286217 The Ma… 2015-09-30         24.1         7.71      22227 1.08e8  6.31e8
+##  6 281957 The Re… 2015-12-25         18.0         7.54      20016 1.35e8  5.33e8
+##  7 216015 Fifty … 2015-02-11         18.1         5.85      12662 4   e7  5.70e8
+##  8 158852 Tomorr… 2015-05-19         16.2         6.31       7606 1.9 e8  2.09e8
+##  9 270303 It Fol… 2015-02-04         14.6         6.58       7299 2.3 e6  2.34e7
+## 10 150689 Cinder… 2015-03-06         16.3         6.83       7584 9.5 e7  5.44e8
+## # ℹ 210 more rows
 ## # ℹ 2 more variables: genres &lt;chr&gt;, production_companies &lt;chr&gt;</code></pre>
 </div>
 <div id="movie-distribution-by-release-year" class="section level2">
@@ -637,21 +613,27 @@ distribution of movies in our dataset.</p>
     release_year = substr(release_date, 1, 4)
   ) |&gt;
   dplyr::count(release_year)</code></pre>
-<pre><code>## # A tibble: 5 × 2
-##   release_year     n
-##   &lt;chr&gt;        &lt;int&gt;
-## 1 2021             3
-## 2 2022             4
-## 3 2023             3
-## 4 2024             2
-## 5 2025             8</code></pre>
+<pre><code>## # A tibble: 11 × 2
+##    release_year     n
+##    &lt;chr&gt;        &lt;int&gt;
+##  1 2015            20
+##  2 2016            20
+##  3 2017            20
+##  4 2018            20
+##  5 2019            20
+##  6 2020            20
+##  7 2021            20
+##  8 2022            20
+##  9 2023            20
+## 10 2024            20
+## 11 2025            20</code></pre>
 </div>
 <div id="data-validation" class="section level2">
 <h2>Data Validation</h2>
 <p>I checked the dataset for missing values, duplicate movie IDs, and
 zero values in budget and revenue.</p>
 <pre class="r"><code>nrow(tmdb_final)</code></pre>
-<pre><code>## [1] 20</code></pre>
+<pre><code>## [1] 220</code></pre>
 <pre class="r"><code>colSums(is.na(tmdb_final))</code></pre>
 <pre><code>##                   id                title         release_date 
 ##                    0                    0                    0 
@@ -665,11 +647,18 @@ zero values in budget and revenue.</p>
 <pre><code>## [1] 0</code></pre>
 <pre class="r"><code>tmdb_final |&gt;
   dplyr::filter(budget == 0 | revenue == 0)</code></pre>
-<pre><code>## # A tibble: 2 × 10
+<pre><code>## # A tibble: 9 × 10
 ##        id title   release_date popularity vote_average vote_count budget revenue
-##     &lt;int&gt; &lt;chr&gt;   &lt;chr&gt;             &lt;dbl&gt;        &lt;dbl&gt;      &lt;int&gt;  &lt;int&gt;   &lt;int&gt;
-## 1  755898 War of… 2025-07-29         74.9         4.05       1228    1e7       0
-## 2 1022103 Conjur… 2022-09-13         34.8         4.3          30    0         0
+##     &lt;int&gt; &lt;chr&gt;   &lt;chr&gt;             &lt;dbl&gt;        &lt;dbl&gt;      &lt;int&gt;  &lt;int&gt;   &lt;dbl&gt;
+## 1  508965 Klaus   2019-11-08        14.0          8.21       4965 0       0     
+## 2  545609 Extrac… 2020-04-23        10.1          7.27       6928 6.5 e7  0     
+## 3  516486 Greyho… 2020-07-09         8.95         7.41       3582 5.03e7  0     
+## 4  497582 Enola … 2020-09-22         8.93         7.20       6962 2.10e7  0     
+## 5  531219 Roald … 2020-10-26         8.92         6.33       3097 0       2.93e7
+## 6  791373 Zack S… 2021-03-18        16.6          8.1       11345 7   e7  0     
+## 7 1022103 Conjur… 2022-09-13        26.4          4.40         31 0       0     
+## 8  755898 War of… 2025-07-29        72.7          4.05       1228 1   e7  0     
+## 9  957119 Sideli… 2025-02-06        15.7          6.45        283 0       0     
 ## # ℹ 2 more variables: genres &lt;chr&gt;, production_companies &lt;chr&gt;</code></pre>
 </div>
 <div id="exporting-the-final-dataset" class="section level2">

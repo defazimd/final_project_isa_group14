@@ -35,21 +35,33 @@ readRenviron("~/.Renviron")
 
 Using the TMDB API, I collected 20 popular English-language movies released between 2021 and 2025. I converted the JSON response into a structured dataset.
 ```{r}
-movies_raw <- httr2::request("https://api.themoviedb.org/3/discover/movie") |>
-  httr2::req_headers(Authorization = paste("Bearer", Sys.getenv("TMDB_TOKEN"))) |>
-  httr2::req_url_query(
-  primary_release_date.gte = "2021-01-01",
-  primary_release_date.lte = "2025-12-31",
-  sort_by = "popularity.desc",
-  include_adult = "false",
-  with_original_language = "en",
-  page = 1) |>
-  
-  httr2::req_perform() |>
-  httr2::resp_body_string() |>
-  jsonlite::fromJSON()
+movies <- purrr::map_dfr(2015:2025, function(year) {
 
-movies <- tibble::as_tibble(movies_raw$results)
+  movies_raw <- httr2::request(
+    "https://api.themoviedb.org/3/discover/movie"
+  ) |>
+    httr2::req_headers(
+      Authorization = paste("Bearer", Sys.getenv("TMDB_TOKEN"))
+    ) |>
+    httr2::req_url_query(
+      primary_release_date.gte = paste0(year, "-01-01"),
+      primary_release_date.lte = paste0(year, "-12-31"),
+      sort_by = "popularity.desc",
+      include_adult = "false",
+      with_original_language = "en",
+      page = 1
+    ) |>
+    httr2::req_retry(max_tries = 3) |>
+    httr2::req_perform() |>
+    httr2::resp_body_string() |>
+    jsonlite::fromJSON()
+
+  tibble::as_tibble(movies_raw$results)
+})
+
+movies <- movies |>
+  dplyr::distinct(id, .keep_all = TRUE)
+
 movies
 ```
 

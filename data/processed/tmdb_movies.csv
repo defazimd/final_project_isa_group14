@@ -1,21 +1,221 @@
 id,title,release_date,popularity,vote_average,vote_count,budget,revenue,genres,production_companies
-755898,War of the Worlds,2025-07-29,74.9322,4.046,1228,10000000,0,"Science Fiction, Thriller","Universal Pictures, Bazelevs, Patrick Aiello Productions"
-693134,Dune: Part Two,2024-02-27,59.3881,8.144,9108,190000000,714844358,"Science Fiction, Adventure",Legendary Pictures
-438631,Dune,2021-09-15,51.0343,7.787,16093,165000000,410668500,"Science Fiction, Adventure",Legendary Pictures
-695721,The Hunger Games: The Ballad of Songbirds & Snakes,2023-11-15,49.6426,6.9,3942,100000000,337371917,"Science Fiction, Action, Adventure","Lionsgate, Color Force, about:blank, Studio Babelsberg"
-634649,Spider-Man: No Way Home,2021-12-15,41.9422,7.944,23671,200000000,1921426073,"Action, Adventure, Science Fiction","Marvel Studios, Pascal Pictures, Columbia Pictures"
-1022103,Conjuring: The Beyond,2022-09-13,34.8098,4.3,30,0,0,Horror,"7th Street Productions, Raptor FX Studio"
-617126,The Fantastic 4: First Steps,2025-07-23,40.3617,6.92,4238,297600000,521858728,"Science Fiction, Adventure, Action","Marvel Studios, Kevin Feige Productions"
-533535,Deadpool & Wolverine,2024-07-24,35.6194,7.585,9927,556800000,1338073645,"Action, Comedy, Science Fiction","Marvel Studios, Maximum Effort, 21 Laps Entertainment, 20th Century Studios, Kevin Feige Productions, TSG Entertainment"
-872585,Oppenheimer,2023-07-19,36.1793,8.021,13029,100000000,952000000,"Drama, History, War","Syncopy, Universal Pictures, Atlas Entertainment, Breakheart Films, Peters Creek Entertainment"
-414906,The Batman,2022-03-01,35.9983,7.675,12994,185000000,772775278,"Crime, Mystery, Thriller","6th & Idaho Motion Picture Company, Dylan Clark Productions, DC Films, Warner Bros. Pictures"
-83533,Avatar: Fire and Ash,2025-12-17,32.2307,7.636,4762,350000000,1485999890,"Science Fiction, Adventure, Fantasy","20th Century Studios, Lightstorm Entertainment, TSG Entertainment"
-986056,Thunderbolts*,2025-04-30,32.6761,7.292,4381,180000000,382436917,"Action, Science Fiction, Adventure","Marvel Studios, Kevin Feige Productions"
-1084242,Zootopia 2,2025-11-26,31.6836,7.662,3734,150000000,1868208796,"Adventure, Animation, Comedy, Mystery, Family","Walt Disney Animation Studios, Walt Disney Animation Studios"
-453395,Doctor Strange in the Multiverse of Madness,2022-05-04,30.9394,7.213,11218,295400000,955775804,"Fantasy, Action, Adventure","Marvel Studios, Kevin Feige Productions"
-1078605,Weapons,2025-08-04,27.8746,7.25,4380,38000000,269972492,"Horror, Mystery","Subconscious, Vertigo Entertainment, BoulderLight Pictures, New Line Cinema, Domain Entertainment"
-1233413,Sinners,2025-04-16,27.8981,7.518,5652,95000000,379749100,"Horror, Action, Thriller","Warner Bros. Pictures, Proximity Media, Domain Entertainment"
-566525,Shang-Chi and the Legend of the Ten Rings,2021-09-01,29.3499,7.474,11032,150000000,432243292,"Action, Adventure, Fantasy",Marvel Studios
-385687,Fast X,2023-05-17,27.8745,6.956,6661,340000000,704709660,"Action, Crime, Thriller","Universal Pictures, Original Film, One Race, Perfect Storm Entertainment"
-1368166,The Housemaid,2025-12-18,29.1823,7.226,3417,35000000,400483145,"Mystery, Thriller","Lionsgate, Media Capital Technologies, Hidden Pictures, Pretty Dangerous Pictures"
-760104,X,2022-03-17,28.542,6.688,4271,1000000,14745049,Horror,"A24, Little Lamb Productions"
+131634,The Hunger Games: Mockingjay - Part 2,2015-11-18,31.839,6.9,13888,160000000,653428261,"Action, Adventure, Science Fiction","Lionsgate, Color Force, Studio Babelsberg, Seashore GER 1"
+99861,Avengers: Age of Ultron,2015-04-22,33.1523,7.278,25458,235000000,1405403694,"Action, Adventure, Science Fiction",Marvel Studios
+76341,Mad Max: Fury Road,2015-05-13,25.6787,7.643,25045,150000000,378858340,"Action, Adventure, Science Fiction","Warner Bros. Pictures, Village Roadshow Pictures, Kennedy Miller Mitchell, RatPac-Dune Entertainment"
+150540,Inside Out,2015-06-17,26.6259,7.906,24255,175000000,857611174,"Animation, Family, Adventure, Drama, Comedy",Pixar
+286217,The Martian,2015-09-30,24.1122,7.713,22227,108000000,631058917,"Science Fiction, Drama, Adventure","Genre Films, TSG Entertainment, 20th Century Fox, Scott Free Productions"
+281957,The Revenant,2015-12-25,17.9764,7.543,20016,135000000,532950503,"Western, Drama, Adventure","Monarchy Enterprises S.a.r.l., Regency Enterprises, Appian Way, CatchPlay, Anonymous Content, New Regency Pictures, Hong Kong Alpha Motion Pictures Co., M Productions, RatPac-Dune Entertainment"
+216015,Fifty Shades of Grey,2015-02-11,18.0849,5.849,12662,40000000,569651467,"Drama, Romance, Thriller","Universal Pictures, Focus Features, Michael De Luca Productions, Trigger Street Productions"
+158852,Tomorrowland,2015-05-19,16.1542,6.313,7606,190000000,209200000,"Adventure, Family, Mystery, Science Fiction","Walt Disney Pictures, A113"
+270303,It Follows,2015-02-04,14.6045,6.582,7299,2300000,23374076,"Horror, Mystery","Two Flints, Northern Lights Films, Animal Kingdom"
+150689,Cinderella,2015-03-06,16.3085,6.826,7584,95000000,543514353,"Romance, Fantasy, Family, Drama","Walt Disney Pictures, Genre Films, Beagle Pug Films, Allison Shearmur Productions"
+102899,Ant-Man,2015-07-14,16.6942,7.066,21550,130000000,519311965,"Science Fiction, Adventure, Action",Marvel Studios
+140607,Star Wars: The Force Awakens,2015-12-15,16.9932,7.236,21209,245000000,2068223624,"Adventure, Action, Science Fiction","Lucasfilm Ltd., Bad Robot"
+206647,Spectre,2015-10-26,15.8899,6.577,11693,245000000,880707597,"Action, Adventure, Thriller","Metro-Goldwyn-Mayer, Columbia Pictures, EON Productions"
+273481,Sicario,2015-09-17,14.8487,7.443,10172,30000000,84997446,"Action, Crime, Thriller","Lionsgate, Black Label Media, Thunder Road, Redrum"
+135397,Jurassic World,2015-06-06,14.6825,6.702,22175,150000000,1671537444,"Adventure, Science Fiction, Thriller, Action","Amblin Entertainment, Universal Pictures, Legendary Pictures"
+207703,Kingsman: The Secret Service,2015-01-24,15.386,7.615,18475,81000000,414351546,"Crime, Comedy, Action","20th Century Fox, Marv, Cloudy Productions, TSG Entertainment"
+87101,Terminator Genisys,2015-06-23,13.6852,5.966,9342,155000000,440603537,"Science Fiction, Action, Thriller","Paramount Pictures, Skydance Media"
+257344,Pixels,2015-07-16,13.3326,5.791,8322,88000000,244874809,"Action, Comedy, Science Fiction","Columbia Pictures, Happy Madison Productions, 1492 Pictures, LStar Capital, Film Croppers Entertainment, China Film Group Corporation, India Take One Productions"
+105864,The Good Dinosaur,2015-11-14,13.3601,6.755,6252,175000000,332207671,"Adventure, Animation, Family",Pixar
+205775,In the Heart of the Sea,2015-12-03,10.9947,6.793,4586,100000000,93900000,"Thriller, Drama, Adventure, Action, History","Imagine Entertainment, Spring Creek Pictures, Roth Films, Kjam Media, Cott Productions, Surf Film, Enelmar Productions, A.I.E., Warner Bros. Pictures, Village Roadshow Pictures"
+271110,Captain America: Civil War,2016-04-27,26.6681,7.455,24961,250000000,1155046416,"Adventure, Action, Science Fiction","Marvel Studios, Vita-Ray Dutch Productions III, Studio Babelsberg"
+269149,Zootopia,2016-02-11,26.6008,7.765,18819,150000000,1025521689,"Animation, Adventure, Family, Comedy",Walt Disney Animation Studios
+329865,Arrival,2016-11-10,23.115,7.638,20291,47000000,203388186,"Drama, Science Fiction, Mystery","FilmNation Entertainment, Lava Bear Films, 21 Laps Entertainment"
+313369,La La Land,2016-12-01,20.917,7.9,18814,30000000,509183536,"Comedy, Drama, Romance","Summit Entertainment, Gilbert Films, Impostor Pictures, Marc Platt Productions"
+293660,Deadpool,2016-02-09,19.5935,7.6,33721,58000000,782837347,"Action, Adventure, Comedy","20th Century Fox, The Donners' Company, Genre Films, Marvel Entertainment"
+209112,Batman v Superman: Dawn of Justice,2016-03-23,19.8798,6.016,19620,250000000,874362803,"Action, Adventure, Fantasy","Warner Bros. Pictures, Atlas Entertainment, Cruel & Unusual Films, DC, RatPac-Dune Entertainment"
+284052,Doctor Strange,2016-10-25,19.6289,7.425,24303,180000000,676343174,"Fantasy, Adventure, Action",Marvel Studios
+335797,Sing,2016-11-23,20.0097,7.124,8702,75000000,634151679,"Animation, Comedy, Family, Music",Illumination
+324786,Hacksaw Ridge,2016-10-07,17.6596,8.191,15577,40000000,175302354,"Drama, History, War","Summit Entertainment, Pandemonium, Cross Creek Pictures, Permut Presentations, Vendian Entertainment, Argent Pictures, IM Global, AI Film, Bliss Media, Kylin Pictures, Cosmos Filmed Entertainment"
+246655,X-Men: Apocalypse,2016-05-18,16.3901,6.532,14351,178000000,543934787,"Science Fiction, Fantasy, Action","The Donners' Company, Bad Hat Harry Productions, Genre Films, Hutch Parker Entertainment, 20th Century Fox, Marvel Entertainment, TSG Entertainment"
+259316,Fantastic Beasts and Where to Find Them,2016-11-16,13.1275,7.304,20231,180000000,809342332,"Fantasy, Adventure","Heyday Films, Warner Bros. Pictures"
+330459,Rogue One: A Star Wars Story,2016-12-14,13.3707,7.512,17040,200000000,1056057273,"Action, Adventure, Science Fiction",Lucasfilm Ltd.
+296096,Me Before You,2016-06-01,12.5972,7.93,13754,20000000,207945075,"Drama, Romance","New Line Cinema, Sunswept Entertainment, Metro-Goldwyn-Mayer"
+376867,Moonlight,2016-10-21,11.9715,7.35,7795,4000000,65046687,Drama,"A24, Plan B Entertainment, PASTEL"
+278154,Ice Age: Collision Course,2016-06-23,12.5843,6.118,5060,105000000,408579038,"Adventure, Animation, Family, Comedy, Science Fiction","Blue Sky Studios, 20th Century Fox Animation, 20th Century Fox"
+381284,Hidden Figures,2016-12-10,11.8103,8.052,10870,25000000,235957472,"Drama, History","Fox 2000 Pictures, Levantine Films, Chernin Entertainment"
+259693,The Conjuring 2,2016-06-08,11.1748,7.298,9578,40000000,322819915,Horror,"New Line Cinema, The Safran Company, Atomic Monster, RatPac-Dune Entertainment"
+297761,Suicide Squad,2016-08-03,11.1134,5.916,22681,175000000,749200054,"Action, Adventure, Fantasy","Warner Bros. Pictures, DC Films, Atlas Entertainment, RatPac-Dune Entertainment"
+47933,Independence Day: Resurgence,2016-06-22,11.9508,5.37,6717,165000000,389681935,"Action, Adventure, Science Fiction","20th Century Fox, TSG Entertainment, Centropolis Entertainment, Stereo D"
+291805,Now You See Me 2,2016-06-02,11.34,6.8,12002,120000000,334897606,"Crime, Thriller","Summit Entertainment, K/O Paper Products, TIK Films"
+335984,Blade Runner 2049,2017-10-04,36.029,7.616,16140,150000000,259239658,"Science Fiction, Drama","Alcon Entertainment, Columbia Pictures, Scott Free Productions, Bud Yorkin Productions, Torridon Films, 16:14 Entertainment"
+315635,Spider-Man: Homecoming,2017-07-05,29.152,7.332,24345,175000000,880978185,"Action, Adventure, Science Fiction","Marvel Studios, Pascal Pictures, LStar Capital, Columbia Pictures"
+354912,Coco,2017-10-27,26.5057,8.207,21971,175000000,814641172,"Family, Animation, Music, Adventure",Pixar
+419430,Get Out,2017-02-24,23.247,7.625,19739,4500000,255407969,"Mystery, Thriller, Horror","Monkeypaw Productions, Blumhouse Productions, QC Entertainment"
+263115,Logan,2017-02-28,22.7928,7.823,21161,97000000,619021436,"Action, Drama, Science Fiction","Hutch Parker Entertainment, The Donners' Company, Genre Films, 20th Century Fox, Marvel Entertainment, TSG Entertainment"
+284053,Thor: Ragnarok,2017-10-24,19.4925,7.577,22862,180000000,855301806,"Action, Adventure, Comedy, Science Fiction",Marvel Studios
+339403,Baby Driver,2017-06-28,19.2116,7.444,17498,34000000,226945087,"Action, Crime","Big Talk Studios, Working Title Films, MRC"
+283995,Guardians of the Galaxy Vol. 2,2017-04-25,18.8129,7.607,23845,200000000,863756051,"Science Fiction, Adventure, Action",Marvel Studios
+181808,Star Wars: The Last Jedi,2017-12-13,18.4558,6.726,16944,300000000,1334407706,"Adventure, Action, Science Fiction",Lucasfilm Ltd.
+374720,Dunkirk,2017-07-19,16.8197,7.451,18321,150000000,549136737,"War, Action, History","Warner Bros. Pictures, Syncopy, RatPac-Dune Entertainment"
+324552,John Wick: Chapter 2,2017-02-08,16.6337,7.347,14908,40000000,171539887,"Action, Thriller, Crime","Thunder Road, 87Eleven, Summit Entertainment"
+293167,Kong: Skull Island,2017-03-08,16.2875,6.557,11527,185000000,566652812,"Action, Adventure, Fantasy","Legendary Pictures, Tencent Pictures"
+321612,Beauty and the Beast,2017-03-16,15.9171,6.976,16362,160000000,1266115964,"Family, Fantasy, Romance","Walt Disney Pictures, Mandeville Films"
+126889,Alien: Covenant,2017-05-09,15.4113,6.195,9858,97000000,240891763,"Horror, Science Fiction","20th Century Fox, Brandywine Productions, Scott Free Productions"
+398818,Call Me by Your Name,2017-10-01,14.867,8.071,13084,3500000,43143046,"Romance, Drama","La Cinéfacture, Frenesy Film, M.Y.R.A. Entertainment, RT Features, Water's End Productions"
+281338,War for the Planet of the Apes,2017-07-11,14.7135,7.228,10140,150000000,490719763,"Drama, Science Fiction, War","20th Century Fox, TSG Entertainment, Chernin Entertainment"
+346364,It,2017-09-06,14.6221,7.241,20954,35000000,719766009,"Horror, Thriller, Drama","New Line Cinema, Vertigo Entertainment, Lin Pictures, KatzSmith Productions"
+141052,Justice League,2017-11-15,14.3872,6.063,14159,300000000,661326987,"Action, Adventure, Science Fiction","Cruel & Unusual Films, Atlas Entertainment, Warner Bros. Pictures, DC Films, RatPac-Dune Entertainment"
+260514,Cars 3,2017-06-15,13.2303,6.865,6720,175000000,383925276,"Animation, Drama, Family, Adventure, Comedy",Pixar
+274855,Geostorm,2017-10-12,13.1546,6.124,5451,120000000,221600160,"Action, Science Fiction, Thriller","Twisted Media, Skydance Media, Electric Entertainment, Warner Bros. Pictures, October Pictures, RatPac-Dune Entertainment"
+299536,Avengers: Infinity War,2018-04-25,42.5954,8.247,33539,300000000,2052415039,"Adventure, Action, Science Fiction",Marvel Studios
+324857,Spider-Man: Into the Spider-Verse,2018-12-06,26.4396,8.403,18357,90000000,394884133,"Animation, Action, Adventure, Science Fiction","Columbia Pictures, Lord Miller, Pascal Pictures, Sony Pictures Animation, Arad Productions, Marvel Entertainment"
+360920,The Grinch,2018-11-08,25.0151,6.866,4607,75000000,552976825,"Animation, Comedy, Family, Fantasy","Illumination, Universal Pictures"
+337167,Fifty Shades Freed,2018-01-17,20.0147,6.7,8478,55000000,371985018,"Drama, Romance","Universal Pictures, Michael De Luca Productions, Perfect World Pictures"
+447332,A Quiet Place,2018-04-03,18.7863,7.393,16020,17000000,340955294,"Horror, Drama, Science Fiction","Paramount Pictures, Platinum Dunes, Sunday Night Productions"
+284054,Black Panther,2018-02-13,20.997,7.357,24331,200000000,1349926083,"Action, Adventure, Science Fiction",Marvel Studios
+493922,Hereditary,2018-06-07,16.92,7.295,9158,10000000,87796204,"Horror, Mystery, Thriller","PalmStar Media, Pulse Films, Finch Entertainment, Windy Hill Pictures"
+345940,The Meg,2018-08-08,15.5307,6.244,8529,150000000,530517320,"Action, Science Fiction, Horror","Apelles Entertainment, Gravity Pictures, di Bonaventura Pictures, Flagship Entertainment Group, Maeday Productions, Warner Bros. Pictures"
+383498,Deadpool 2,2018-05-15,15.7951,7.487,20004,110000000,785896632,"Action, Comedy, Adventure","Maximum Effort, Genre Films, 20th Century Fox, Marvel Entertainment"
+490132,Green Book,2018-11-16,17.8351,8.224,13567,23000000,321752656,"Drama, Comedy, History","Participant, DreamWorks Pictures, Cinetic Media, Innisfree Pictures"
+333339,Ready Player One,2018-03-28,16.0783,7.582,17680,175000000,607274134,"Adventure, Action, Science Fiction","Amblin Entertainment, Warner Bros. Pictures, Village Roadshow Pictures, De Line Pictures, Dune Entertainment"
+363088,Ant-Man and the Wasp,2018-07-04,16.5461,6.891,14758,140000000,622674139,"Action, Adventure, Science Fiction",Marvel Studios
+353081,Mission: Impossible - Fallout,2018-07-25,14.5901,7.454,9606,178000000,824171374,"Action, Adventure","Paramount Pictures, Bad Robot, Skydance Media, TC Productions"
+439079,The Nun,2018-09-05,11.9832,5.908,7422,22000000,366082797,Horror,"New Line Cinema, Atomic Monster, The Safran Company"
+345887,The Equalizer 2,2018-07-19,13.5979,6.799,6316,62000000,190400157,"Action, Thriller, Crime","Lonetree Entertainment, Fuqua Films, Escape Artists, ZHIV Productions, Mace Neufeld Productions, Columbia Pictures"
+351286,Jurassic World: Fallen Kingdom,2018-06-06,14.5464,6.517,13209,170000000,1310469037,"Adventure, Science Fiction, Thriller","Amblin Entertainment, Universal Pictures"
+404368,Ralph Breaks the Internet,2018-11-20,12.0638,7.142,8417,175000000,529323962,"Animation, Comedy, Adventure, Science Fiction, Family",Walt Disney Animation Studios
+335983,Venom,2018-09-28,13.6008,6.819,17865,116000000,856085151,"Science Fiction, Action","Matt Tolmach Productions, Pascal Pictures, Marvel Entertainment, Tencent Pictures, Arad Productions, Columbia Pictures"
+300668,Annihilation,2018-02-22,11.9142,6.455,9827,40000000,43070915,"Science Fiction, Horror","Paramount Pictures, Skydance Media, DNA Films, Scott Rudin Productions"
+260513,Incredibles 2,2018-06-14,12.1866,7.45,14136,200000000,1243225667,"Action, Adventure, Animation, Family",Pixar
+299534,Avengers: Endgame,2019-04-24,40.2016,8.247,29590,356000000,2942661253,"Adventure, Science Fiction, Action",Marvel Studios
+429617,Spider-Man: Far From Home,2019-06-28,24.2011,7.385,17999,160000000,1132723226,"Action, Adventure, Science Fiction","Marvel Studios, Pascal Pictures, Columbia Pictures"
+475557,Joker,2019-10-01,24.5806,8.112,28807,55000000,1078958629,"Crime, Thriller, Drama","Warner Bros. Pictures, Joint Effort, Village Roadshow Pictures, Bron Studios, DC Films"
+466272,Once Upon a Time in... Hollywood,2019-07-24,22.6643,7.417,15660,95000000,393869691,"Comedy, Drama, Thriller","Heyday Films, Columbia Pictures, Bona Film Group"
+546554,Knives Out,2019-11-27,17.9668,7.8,14900,40000000,312897920,"Comedy, Crime, Mystery","MRC, T-Street"
+331482,Little Women,2019-12-25,19.3451,7.9,7181,40000000,332103783,"Drama, Romance","Columbia Pictures, Regency Enterprises, Pascal Pictures"
+330457,Frozen II,2019-11-20,19.7661,7.217,10606,150000000,1453683476,"Family, Animation, Adventure, Comedy, Fantasy",Walt Disney Animation Studios
+373571,Godzilla: King of the Monsters,2019-05-29,17.0598,6.678,7067,170000000,387300138,"Science Fiction, Action","Legendary Pictures, Huahua Media, TOHO"
+512200,Jumanji: The Next Level,2019-12-04,15.4721,6.862,9757,125000000,801693929,"Adventure, Comedy, Fantasy","Columbia Pictures, Seven Bucks Productions, Matt Tolmach Productions, The Detective Agency"
+301528,Toy Story 4,2019-06-19,16.7602,7.458,11206,175000000,1073841394,"Family, Comedy, Animation, Adventure",Pixar
+530915,1917,2019-12-25,17.3485,7.985,14222,100000000,446064352,"War, Drama, History","DreamWorks Pictures, Reliance Entertainment, New Republic Pictures, Neal Street Productions, Mogambo Films"
+474350,It Chapter Two,2019-09-04,16.4811,6.8,10028,79000000,473123154,"Horror, Thriller, Drama","Vertigo Entertainment, Double Dream, Rideback, New Line Cinema"
+299537,Captain Marvel,2019-03-06,16.8693,6.761,17429,152000000,1131416446,"Action, Adventure, Science Fiction",Marvel Studios
+420818,The Lion King,2019-07-12,14.5313,7.089,11038,260000000,1662020819,"Adventure, Drama, Family, Animation","Walt Disney Pictures, Fairview Entertainment"
+458156,John Wick: Chapter 3 - Parabellum,2019-05-15,13.7944,7.437,12341,55000000,328349908,"Action, Thriller, Crime","Thunder Road, Lionsgate, 87Eleven"
+166428,How to Train Your Dragon: The Hidden World,2019-01-03,14.4933,7.746,7402,129000000,539987993,"Animation, Family, Adventure",DreamWorks Animation
+508965,Klaus,2019-11-08,13.985,8.209,4965,0,0,"Animation, Family, Comedy","Atresmedia, The SPA Studios"
+359724,Ford v Ferrari,2019-11-13,14.456,8.009,9554,97600000,225508210,"Drama, History, Action","20th Century Fox, TSG Entertainment, Chernin Entertainment, Turnpike Films"
+530385,Midsommar,2019-07-03,13.5806,7.139,8688,9000000,48498408,"Horror, Drama, Mystery","B-Reel Films, Square Peg"
+181812,Star Wars: The Rise of Skywalker,2019-12-18,13.7321,6.234,11395,489900000,1074144248,"Adventure, Action, Science Fiction","Lucasfilm Ltd., Bad Robot"
+577922,Tenet,2020-08-22,21.8224,7.173,11866,205000000,365304105,"Action, Thriller, Science Fiction","Warner Bros. Pictures, Syncopy"
+508442,Soul,2020-12-25,16.4775,8.083,11969,150000000,121977511,"Animation, Drama, Family, Music, Fantasy",Pixar
+38700,Bad Boys for Life,2020-01-15,14.6609,7.099,9002,90000000,426505244,"Thriller, Action, Crime","Columbia Pictures, 2.0 Entertainment, Don Simpson/Jerry Bruckheimer Films, Overbrook Entertainment"
+448119,Dolittle,2020-01-02,12.8783,6.6,3998,175000000,251410631,"Family, Comedy, Fantasy, Adventure","Universal Pictures, Team Downey, Perfect World Pictures, Roth-Kirschenbaum Films"
+522627,The Gentlemen,2020-01-01,12.773,7.66,7103,22000000,115171795,"Comedy, Crime","Miramax, Toff Guy Films, Coach Films"
+454626,Sonic the Hedgehog,2020-02-12,12.6928,7.26,10707,85000000,319715683,"Action, Science Fiction, Comedy, Family","Original Film, Blur Studio, Marza Animation Planet, Paramount Pictures, SEGA, SEGA of America"
+529203,The Croods: A New Age,2020-11-25,12.1814,7.431,4290,65000000,215905815,"Animation, Family, Adventure, Fantasy, Comedy",DreamWorks Animation
+508439,Onward,2020-02-29,11.4469,7.625,6823,200000000,141888276,"Adventure, Animation, Comedy, Family, Fantasy","Walt Disney Pictures, Pixar"
+514847,The Hunt,2020-03-11,11.0096,6.658,3929,14000000,12460447,"Action, Thriller, Horror","Blumhouse Productions, Universal Pictures"
+495764,Birds of Prey (and the Fantabulous Emancipation of One Harley Quinn),2020-02-05,10.7001,6.851,11143,75000000,205537933,"Action, Crime","Warner Bros. Pictures, DC Films, LuckyChap Entertainment, Clubhouse Pictures, Kroll & Co Entertainment"
+464052,Wonder Woman 1984,2020-12-16,10.1445,6.332,9405,200000000,169601036,"Action, Adventure, Fantasy","Warner Bros. Pictures, The Stone Quarry, DC Films, Atlas Entertainment"
+545609,Extraction,2020-04-23,10.1436,7.273,6928,65000000,0,"Action, Thriller","AGBO, Thematic Entertainment, TGIM Films"
+446893,Trolls World Tour,2020-03-11,9.3711,7.219,2336,90000000,49276818,"Family, Animation, Comedy, Fantasy, Adventure, Music",DreamWorks Animation
+516486,Greyhound,2020-07-09,8.9531,7.41,3582,50300000,0,"War, Action, Drama","Playtone, Bron Studios, FilmNation Entertainment, Sycamore Pictures, Zhengfu Pictures, Sony Pictures, Stage 6 Films"
+497582,Enola Holmes,2020-09-22,8.9306,7.196,6962,21000000,0,"Adventure, Mystery, Crime","PCMA Productions, Legendary Pictures"
+531219,Roald Dahl's The Witches,2020-10-26,8.9204,6.333,3097,0,29303571,"Comedy, Fantasy, Family","ImageMovers, Warner Bros. Pictures, Necropia Entertainment, Esperanto Filmoj, The Roald Dahl Story Company"
+600354,The Father,2020-12-23,8.9029,8.086,3878,6000000,21029340,Drama,"Les Films du Cru, Film4 Productions, F Comme Film, Trademark Films, Ciné-@"
+524047,Greenland,2020-07-29,8.7058,7.106,5672,34000000,52300000,"Thriller, Action, Science Fiction","STXfilms, Anton, Thunder Road, G-BASE, Riverstone Pictures, Elwick Media, Hassik Films"
+587792,Palm Springs,2020-07-10,8.3932,7.337,4049,5000000,1818417,"Comedy, Romance, Science Fiction","Limelight, The Lonely Island, Sun Entertainment Culture Los Angeles"
+582014,Promising Young Woman,2020-12-13,8.195,7.366,3958,10000000,20379604,"Thriller, Crime, Drama","LuckyChap Entertainment, FilmNation Entertainment"
+438631,Dune,2021-09-15,53.0724,7.787,16102,165000000,410668500,"Science Fiction, Adventure",Legendary Pictures
+634649,Spider-Man: No Way Home,2021-12-15,43.9597,7.944,23677,200000000,1921426073,"Action, Adventure, Science Fiction","Marvel Studios, Pascal Pictures, Columbia Pictures"
+566525,Shang-Chi and the Legend of the Ten Rings,2021-09-01,28.4491,7.474,11035,150000000,432243292,"Action, Adventure, Fantasy",Marvel Studios
+497698,Black Widow,2021-07-07,20.374,7.135,11889,200000000,379751131,"Action, Adventure, Science Fiction",Marvel Studios
+370172,No Time to Die,2021-09-29,19.0932,7.334,7626,250000000,774153024,"Action, Thriller, Adventure","EON Productions, Metro-Goldwyn-Mayer"
+436969,The Suicide Squad,2021-07-28,16.4947,7.432,10143,185000000,168717425,"Action, Comedy, Adventure","DC Films, Atlas Entertainment, The Safran Company, Warner Bros. Pictures"
+527774,Raya and the Last Dragon,2021-03-03,15.0934,7.782,7545,100000000,130423032,"Animation, Action, Adventure, Fantasy, Family",Walt Disney Animation Studios
+512195,Red Notice,2021-11-04,12.4905,6.703,6798,160000000,178143,"Action, Comedy, Crime","Flynn Picture Company, Seven Bucks Productions, Bad Version"
+568124,Encanto,2021-11-24,15.7136,7.56,10529,150000000,261292688,"Animation, Comedy, Family, Fantasy",Walt Disney Animation Studios
+791373,Zack Snyder's Justice League,2021-03-18,16.595,8.1,11345,70000000,0,"Action, Adventure, Fantasy","Warner Bros. Pictures, The Stone Quarry, Atlas Entertainment, Access Entertainment, Dune Entertainment, DC Films"
+524434,Eternals,2021-11-03,16.1629,6.734,9625,200000000,402064899,"Science Fiction, Action, Adventure",Marvel Studios
+550988,Free Guy,2021-08-11,13.7245,7.419,10439,110000000,331526598,"Comedy, Adventure, Science Fiction","Berlanti Productions, 21 Laps Entertainment, Maximum Effort, Lit Entertainment Group, 20th Century Studios, TSG Entertainment"
+615457,Nobody,2021-03-18,13.4945,7.848,8978,16000000,57512470,"Action, Thriller","87North Productions, OPE Partners, Eighty Two Films"
+646380,Don't Look Up,2021-12-08,14.7735,7.047,9968,75000000,791863,"Comedy, Science Fiction, Drama",Hyperobject Industries
+399566,Godzilla vs. Kong,2021-03-24,12.845,7.502,10983,200000000,470116094,"Action, Science Fiction, Adventure",Legendary Pictures
+637649,Wrath of Man,2021-04-22,10.7277,7.565,6459,40000000,103966489,"Thriller, Crime, Drama","Miramax, Toff Guy Films"
+580489,Venom: Let There Be Carnage,2021-09-30,11.1776,6.714,11622,110000000,506863592,"Science Fiction, Action, Adventure","Columbia Pictures, Pascal Pictures, Matt Tolmach Productions, Arad Productions"
+438695,Sing 2,2021-12-01,10.372,7.824,4991,85000000,408402685,"Animation, Comedy, Family, Music",Illumination
+337404,Cruella,2021-05-26,10.6892,7.956,10488,200000000,233503234,"Comedy, Crime","Walt Disney Pictures, Gunn Films, Marc Platt Productions"
+508943,Luca,2021-06-17,11.5013,7.8,9273,200000000,51074773,"Animation, Family, Fantasy, Drama, Comedy",Pixar
+414906,The Batman,2022-03-01,36.9302,7.675,12999,185000000,772775278,"Crime, Mystery, Thriller","6th & Idaho Motion Picture Company, Dylan Clark Productions, DC Films, Warner Bros. Pictures"
+1022103,Conjuring: The Beyond,2022-09-13,26.3664,4.403,31,0,0,Horror,"7th Street Productions, Raptor FX Studio"
+453395,Doctor Strange in the Multiverse of Madness,2022-05-04,30.9325,7.213,11223,295400000,955775804,"Fantasy, Action, Adventure","Marvel Studios, Kevin Feige Productions"
+760104,X,2022-03-17,26.4669,6.687,4273,1000000,14745049,Horror,"A24, Little Lamb Productions"
+76600,Avatar: The Way of Water,2022-12-14,25.116,7.576,14971,460000000,2334484620,"Action, Adventure, Science Fiction","20th Century Studios, Lightstorm Entertainment, TSG Entertainment"
+505642,Black Panther: Wakanda Forever,2022-11-09,24.7742,6.975,8004,250000000,859102154,"Action, Adventure, Science Fiction",Marvel Studios
+361743,Top Gun: Maverick,2022-05-21,23.4732,8.153,12000,170000000,1488732821,"Action, Drama","Skydance Media, Don Simpson/Jerry Bruckheimer Films, Paramount Pictures"
+545611,Everything Everywhere All at Once,2022-03-24,20.6324,7.712,8747,25000000,139200000,"Action, Adventure, Science Fiction","IAC Films, AGBO, Ley Line Entertainment, Year of the Rat, A24"
+718930,Bullet Train,2022-08-03,18.6262,7.402,8226,90000000,239268602,"Action, Comedy, Thriller","87North Productions, Columbia Pictures, TSG Entertainment"
+508947,Turning Red,2022-03-10,19.1552,7.313,6155,175000000,21813358,"Animation, Family, Comedy, Fantasy",Pixar
+315162,Puss in Boots: The Last Wish,2022-12-07,17.0115,8.218,9431,90000000,484700000,"Animation, Adventure, Fantasy, Comedy, Family",DreamWorks Animation
+616037,Thor: Love and Thunder,2022-07-06,17.3375,6.342,9235,250000000,760928081,"Fantasy, Action, Comedy","Marvel Studios, Kevin Feige Productions"
+913290,Barbarian,2022-08-29,17.2511,6.885,3744,4500000,45400000,"Horror, Mystery, Thriller","BoulderLight Pictures, Vertigo Entertainment, Regency Enterprises, Hammerstone Studios, Almost Never Films"
+985939,Fall,2022-08-11,14.4595,7.151,5132,3000000,17363261,Thriller,"Tea Shop Productions, Capstone Pictures, Eagle Films"
+338953,Fantastic Beasts: The Secrets of Dumbledore,2022-04-06,13.5298,6.619,5396,200000000,407200000,"Fantasy, Adventure","Warner Bros. Pictures, Heyday Films"
+526896,Morbius,2022-03-30,13.2391,5.884,5101,75000000,167635712,"Action, Science Fiction, Fantasy","Columbia Pictures, Matt Tolmach Productions, Arad Productions"
+899112,Violent Night,2022-11-30,16.1609,7.188,2731,20000000,75734910,"Action, Comedy","87North Productions, Universal Pictures"
+507086,Jurassic World Dominion,2022-06-01,13.9095,6.569,7442,658800000,1004004592,"Adventure, Science Fiction, Thriller","Amblin Entertainment, Universal Pictures"
+629542,The Bad Guys,2022-03-17,12.8949,7.498,2767,80000000,250162278,"Action, Adventure, Animation, Comedy, Crime, Family",DreamWorks Animation
+661374,Glass Onion: A Knives Out Mystery,2022-11-23,13.3106,7.014,7462,40000000,15000000,"Comedy, Crime, Mystery",T-Street
+695721,The Hunger Games: The Ballad of Songbirds & Snakes,2023-11-15,45.4187,6.943,3947,100000000,337371917,"Science Fiction, Action, Adventure","Lionsgate, Color Force, about:blank, Studio Babelsberg"
+872585,Oppenheimer,2023-07-19,36.609,8.021,13035,100000000,952000000,"Drama, History, War","Syncopy, Universal Pictures, Atlas Entertainment, Breakheart Films, Peters Creek Entertainment"
+385687,Fast X,2023-05-17,25.4549,6.957,6663,340000000,704709660,"Action, Crime, Thriller","Universal Pictures, Original Film, One Race, Perfect Storm Entertainment"
+569094,Spider-Man: Across the Spider-Verse,2023-05-31,27.4354,8.344,9631,100000000,690897910,"Animation, Action, Adventure, Science Fiction","Columbia Pictures, Sony Pictures Animation, Lord Miller, Pascal Pictures, Arad Productions, Marvel Entertainment"
+447365,Guardians of the Galaxy Vol. 3,2023-05-03,25.5781,7.931,9205,250000000,845550000,"Science Fiction, Adventure, Action","Marvel Studios, Kevin Feige Productions"
+346698,Barbie,2023-07-19,24.2592,6.901,11898,145000000,1447138421,"Comedy, Adventure, Fantasy","LuckyChap Entertainment, Heyday Films, NB/GG Pictures, Mattel, Warner Bros. Pictures"
+502356,The Super Mario Bros. Movie,2023-04-05,23.139,7.58,11377,100000000,1360879735,"Family, Comedy, Adventure, Fantasy, Animation","Universal Pictures, Illumination, Nintendo"
+603692,John Wick: Chapter 4,2023-03-21,17.3022,7.705,8597,100000000,447316405,"Action, Thriller, Crime","Thunder Road, 87Eleven, Studio Babelsberg, Lionsgate"
+1008042,Talk to Me,2023-07-26,15.4739,7.134,4134,4500000,91959188,Horror,"Causeway Films, Screen Australia, South Australian Film Corporation, Bankside Films, Head Gear Films, Metrol Technology"
+466420,Killers of the Flower Moon,2023-10-18,16.9137,7.395,4519,200000000,158722599,"Crime, History, Drama","Apple Studios, Imperative Entertainment, Sikelia Productions, Appian Way"
+572802,Aquaman and the Lost Kingdom,2023-12-20,15.6569,6.474,3800,205000000,440181226,"Action, Adventure, Fantasy","Warner Bros. Pictures, The Safran Company, Atomic Monster, DC Films, Domain Entertainment"
+840430,The Holdovers,2023-10-27,17.1628,7.6,2827,13000000,42513270,"Drama, Comedy","Miramax, Gran Via Productions"
+640146,Ant-Man and the Wasp: Quantumania,2023-02-15,15.0028,6.192,6315,200000000,476071180,"Action, Adventure, Science Fiction","Marvel Studios, Kevin Feige Productions"
+493529,Dungeons & Dragons: Honor Among Thieves,2023-03-23,13.7796,7.351,5116,151000000,208200000,"Adventure, Fantasy, Comedy","Entertainment One, Paramount Pictures"
+609681,The Marvels,2023-11-08,14.712,5.891,3794,274800000,206136825,"Science Fiction, Adventure, Action","Marvel Studios, Kevin Feige Productions"
+575264,Mission: Impossible - Dead Reckoning Part One,2023-07-08,13.8645,7.498,5564,220000000,571125435,"Action, Adventure, Thriller","Paramount Pictures, Skydance Media, TC Productions"
+792307,Poor Things,2023-12-07,12.7848,7.623,5980,35000000,117607117,"Science Fiction, Romance, Comedy","Searchlight Pictures, Film4 Productions, TSG Entertainment, Element Pictures, Limp, Fruit Tree"
+787699,Wonka,2023-12-06,13.8483,7.03,4673,125000000,634502312,"Comedy, Family, Fantasy","Warner Bros. Pictures, Village Roadshow Pictures, The Roald Dahl Story Company, Heyday Films, Domain Entertainment"
+298618,The Flash,2023-06-13,13.8411,6.593,5437,220000000,271333313,"Action, Science Fiction, Adventure","Warner Bros. Pictures, Double Dream, The Disco Factory, DC Films"
+934433,Scream VI,2023-03-08,14.2369,6.903,3437,33000000,169063850,"Horror, Thriller, Crime","Radio Silence, Project X Entertainment, Spyglass Media Group, Paramount Pictures"
+693134,Dune: Part Two,2024-02-27,63.9901,8.145,9116,190000000,714844358,"Science Fiction, Adventure",Legendary Pictures
+533535,Deadpool & Wolverine,2024-07-24,34.2667,7.585,9931,556800000,1338073645,"Action, Comedy, Science Fiction","Marvel Studios, Maximum Effort, 21 Laps Entertainment, 20th Century Studios, Kevin Feige Productions, TSG Entertainment"
+1184918,The Wild Robot,2024-09-12,23.4069,8.304,6918,78000000,331982078,"Family, Animation, Science Fiction, Adventure",DreamWorks Animation
+1022789,Inside Out 2,2024-06-11,23.2968,7.536,7215,200000000,1698863816,"Animation, Adventure, Comedy, Family",Pixar
+426063,Nosferatu,2024-12-25,18.5365,6.736,4223,50000000,181805645,"Horror, Fantasy","Focus Features, Studio 8, Maiden Voyage Pictures, Birch Hill Road Entertainment"
+933260,The Substance,2024-09-18,18.7088,7.127,6867,17500000,77316812,"Horror, Science Fiction","Working Title, Blacksmith, Working Title Films"
+402431,Wicked,2024-11-20,18.4973,6.906,3361,150000000,764205567,"Drama, Romance, Fantasy","Universal Pictures, Marc Platt Productions"
+845781,Red One,2024-10-31,19.5536,6.924,3280,250000000,185700759,"Action, Adventure, Comedy, Fantasy","Seven Bucks Productions, The Detective Agency, Chris Morgan Productions, Amazon MGM Studios"
+558449,Gladiator II,2024-11-13,16.5306,6.575,4943,310000000,462180717,"Action, Adventure, Drama","Paramount Pictures, Scott Free Productions, Lucy Fisher/Douglas Wick Productions"
+786892,Furiosa: A Mad Max Saga,2024-05-22,16.8424,7.438,5446,168000000,174287546,"Action, Science Fiction, Adventure","Warner Bros. Pictures, Kennedy Miller Mitchell, Domain Entertainment"
+939243,Sonic the Hedgehog 3,2024-12-19,15.2713,7.592,3566,122000000,492162604,"Action, Science Fiction, Comedy, Family","Paramount Pictures, Original Film, Marza Animation Planet, SEGA, Blur Studio, SEGA of America"
+1064213,Anora,2024-10-14,16.1512,7.075,3715,6000000,56286295,"Drama, Comedy, Romance","Cre Film, FilmNation Entertainment"
+823464,Godzilla x Kong: The New Empire,2024-03-27,16.2111,7.018,5011,150000000,571750016,"Action, Adventure, Science Fiction",Legendary Pictures
+1241982,Moana 2,2024-11-21,15.2823,7,3389,150000000,1059242164,"Adventure, Animation, Comedy, Family, Fantasy","Walt Disney Animation Studios, Walt Disney Animation Studios"
+912649,Venom: The Last Dance,2024-10-22,14.6802,6.658,4716,120000000,478937618,"Science Fiction, Action, Adventure","Columbia Pictures, Pascal Pictures, Matt Tolmach Productions, Hutch Parker Entertainment, Arad Productions"
+866398,The Beekeeper,2024-01-08,14.8576,7.274,4758,40000000,162619535,"Action, Crime, Thriller","Miramax, Cedar Park Entertainment, Punch Palace Productions"
+937287,Challengers,2024-04-18,14.8142,6.906,2991,55000000,94182533,"Drama, Romance","Pascal Pictures, Why Are You Acting? Productions, Frenesy Film, Amazon MGM Studios"
+762441,A Quiet Place: Day One,2024-06-26,14.0179,6.62,3718,67000000,261907653,"Horror, Science Fiction, Thriller","Paramount Pictures, Platinum Dunes, Sunday Night Productions"
+519182,Despicable Me 4,2024-06-20,14.5026,6.948,3476,100000000,972021410,"Animation, Comedy, Action, Science Fiction, Family","Universal Pictures, Illumination"
+1011985,Kung Fu Panda 4,2024-03-02,13.5997,6.973,3773,80000000,548040835,"Animation, Comedy, Adventure, Action, Family",DreamWorks Animation
+755898,War of the Worlds,2025-07-29,72.7325,4.046,1228,10000000,0,"Science Fiction, Thriller","Universal Pictures, Bazelevs, Patrick Aiello Productions"
+617126,The Fantastic 4: First Steps,2025-07-23,40.3558,6.92,4244,297600000,521858728,"Science Fiction, Adventure, Action","Marvel Studios, Kevin Feige Productions"
+986056,Thunderbolts*,2025-04-30,32.165,7.291,4386,180000000,382436917,"Action, Science Fiction, Adventure","Marvel Studios, Kevin Feige Productions"
+83533,Avatar: Fire and Ash,2025-12-17,31.4279,7.636,4766,350000000,1485999890,"Science Fiction, Adventure, Fantasy","20th Century Studios, Lightstorm Entertainment, TSG Entertainment"
+1084242,Zootopia 2,2025-11-26,31.2616,7.662,3735,150000000,1868208796,"Adventure, Animation, Comedy, Mystery, Family","Walt Disney Animation Studios, Walt Disney Animation Studios"
+1368166,The Housemaid,2025-12-18,27.5862,7.226,3418,35000000,400483145,"Mystery, Thriller","Lionsgate, Media Capital Technologies, Hidden Pictures, Pretty Dangerous Pictures"
+1233413,Sinners,2025-04-16,25.6966,7.518,5656,95000000,379749100,"Horror, Action, Thriller","Warner Bros. Pictures, Proximity Media, Domain Entertainment"
+1078605,Weapons,2025-08-04,24.8097,7.25,4382,38000000,269972492,"Horror, Mystery","Subconscious, Vertigo Entertainment, BoulderLight Pictures, New Line Cinema, Domain Entertainment"
+1061474,Superman,2025-07-09,25.7322,7.311,5834,225000000,618723803,"Science Fiction, Adventure, Action","Troll Court Entertainment, The Safran Company, DC Studios, Domain Entertainment"
+911430,F1,2025-06-25,21.9801,7.831,5094,300000000,634142436,"Action, Drama","Plan B Entertainment, Jerry Bruckheimer Films, Dawn Apollo Films, Apple Studios, Monolith Pictures"
+1054867,One Battle After Another,2025-09-23,24.0475,7.338,4614,175000000,209377100,"Thriller, Crime, Comedy","Warner Bros. Pictures, Ghoulardi Film Company, Domain Entertainment"
+575265,Mission: Impossible - The Final Reckoning,2025-05-17,20.7908,7.2,3378,400000000,598767057,"Action, Thriller, Adventure","Paramount Pictures, Skydance Media, TC Productions"
+822119,Captain America: Brave New World,2025-02-12,21.0094,5.942,3672,180000000,415101577,"Action, Thriller, Science Fiction","Marvel Studios, Kevin Feige Productions"
+803796,KPop Demon Hunters,2025-06-20,21.3563,7.96,3404,100000000,24619953,"Fantasy, Music, Comedy, Animation",Sony Pictures Animation
+950387,A Minecraft Movie,2025-03-31,15.9308,6.18,3485,150000000,960387780,"Family, Fantasy, Comedy, Adventure","Warner Bros. Pictures, Legendary Pictures, Mojang Studios, Vertigo Entertainment, On the Roam, Domain Entertainment"
+1234821,Jurassic World Rebirth,2025-06-23,17.9958,6.233,3983,180000000,869146189,"Science Fiction, Adventure, Action","Universal Pictures, Amblin Entertainment"
+1087192,How to Train Your Dragon,2025-06-06,14.9911,7.919,3271,150000000,636596299,"Fantasy, Family, Action, Adventure","DreamWorks Animation, Marc Platt Productions"
+957119,Sidelined: The QB and Me,2025-02-06,15.6733,6.449,283,0,0,"Comedy, Romance","Great Pacific Media, Marshall Arts Studios, Wattpad WEBTOON Studios"
+1197306,A Working Man,2025-03-26,16.5808,6.657,2194,40000000,89400711,"Action, Crime, Thriller","Cedar Park Entertainment, BlockFilm, Punch Palace Productions, Balboa Productions, Black Bear Pictures, Fifth Season, CAT5"
+541671,Ballerina,2025-06-04,16.9251,7.254,3169,90000000,140201236,"Action, Thriller, Crime","Thunder Road, 87Eleven, Lionsgate"
