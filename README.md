@@ -30,7 +30,7 @@ Never commit API keys. Keep them in a .Renviron file in this folder (already in 
 | Member | What I built | Portfolio project entry |
 |---|---|---|
 | Seth Law | [for example: the API pulls and the merge] | [https://USERNAME.github.io/portfolio/#...] |
-| [First Last] | [ ] | [ ] |
+| Mia DeFazio | TMDB API acquisition, data cleaning, transformation and validation | [ ] |
 | [First Last] | [ ] | [ ] |
 
 Each member adds this project to their own portfolio site, in their own words, with a link
@@ -51,7 +51,7 @@ LLM extraction from text).
 
 | Source | Link | Method | One row is | Code |
 |---|---|---|---|---|
-| [name] | [url] | [web scraping / API / LLM extraction] | [one listing on one date] | `markdowns/01_acquire.Rmd` |
+| The Movie Database (TMDB) | https://developer.themoviedb.org/reference/discover-movie | API | One movie released in 2025 | markdowns/isa_project_tmdb.Rmd |
 | [name] | [url] | [ ] | [ ] | [ ] |
 | [name] | [url] | [ ] | [ ] | [ ] |
 
@@ -66,12 +66,16 @@ LLM extraction from text).
 
 Raw files go in `data/raw/`; the cleaned and merged files go in `data/processed/`.
 
+
 ## How to Reproduce
 
-1. R version: [4.x.x]. Packages: [list them, or point to the setup chunk that installs them].
-2. API keys: create a `.Renviron` file in this folder with these names (values are your own):
-   - `[KEY_NAME]=`
-3. Knit the four files in `markdowns/` in order, 01 to 04.
+1. **R Version:** R 4.6.1
+2. **Required Packages:** `tidyverse`, `httr2`, `jsonlite`, and `here`.
+3. **API Authentication:** Obtain your own TMDB API Read Access Token and create a `.Renviron` file in your home directory with the following environment variable:
+   - `TMDB_TOKEN=YOUR_TOKEN_HERE`
+4. Restart RStudio to load the environment variable.
+5. Run the TMDB acquisition R Markdown file to collect, clean, and validate the movie data.
+6. The processed dataset will be exported to `data/processed/tmdb_movies.csv`.
 
 ## The Final Dataset
 
@@ -84,11 +88,8 @@ Raw files go in `data/raw/`; the cleaned and merged files go in `data/processed/
 | [ ] | [ ] | [ ] | [ ] |
 
 ## Data Issues and How We Handled Them
-
-[Missing values, inconsistent formats, duplicate records, mismatched keys: what you found and what you did.]
-
+API Portion: The TMDB dataset was checked for missing values, duplicate movie IDs and zero financial values. No duplicate IDs or NA values were identified. However, three movies contained zero values for budget or revenue, which may indicate unavailable financial information. These movies were retained for further analysis because their other movie characteristics remain relevant.
 ## Validation Table
-
 The observations that break an expected rule (impossible values, duplicates, invalid labels or
 codes, failed joins). Produced in `markdowns/04_validate.Rmd`.
 
@@ -98,4 +99,4 @@ codes, failed joins). Produced in `markdowns/04_validate.Rmd`.
 
 ## Limitations
 
-[Assumptions, gaps in the data, and what the dataset cannot answer.]
+API Acquisition: The dataset contains 20 popular movies released between 2021 and 2025. The number of movies varies by release year, which may limit comparisons across years.
