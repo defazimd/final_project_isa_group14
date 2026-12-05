@@ -31,7 +31,7 @@ Never commit API keys. Keep them in a .Renviron file in this folder (already in 
 |---|---|---|
 | Seth Law | [for example: the API pulls and the merge] | [https://USERNAME.github.io/portfolio/#...] |
 | Mia DeFazio | TMDB API acquisition, data cleaning, transformation and validation |  https://defazimd.github.io/portfolio/|
-| [First Last] | [ ] | [ ] |
+| [Scarlett Haynes] | [ ] | [ ] |
 
 Each member adds this project to their own portfolio site, in their own words, with a link
 back to this repository and the dashboard, and updates the Skills section of their portfolio
