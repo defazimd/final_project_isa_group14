@@ -1,0 +1,230 @@
+---
+title: "Rotten Tomateos Web scraping"
+author: "Scarlett Haynes"
+date: "2026-12-5"
+output: 
+html_document:
+    toc: true
+    toc_float: true
+    number_sections: true
+    code_download: true
+    code_folding: show
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(message = FALSE, warning = FALSE)
+```
+
+This file scrapes Rotten Tomatoes (RT) for every movie in Mia's TMDB file and saves
+one CSV with the critic score, audience score, number of critic reviews, studio and
+theatrical release date.
+
+RT's robots.txt allows movie pages (`/m/...`). We wait 1 second between requests.
+
+```{r packages}
+library(tidyverse)
+library(rvest)
+library(httr2)
+library(jsonlite)
+
+tmdb_file   <- "tmdb_movies.csv"              # Mia's TMDB API output
+output_file <- "rotten_tomatoes_scrape.csv"   # what this file creates
+```
+
+## Step 1: Load the TMDB movies
+
+```{r load}
+tmdb <- read_csv(tmdb_file) |>
+  mutate(year = as.integer(substr(release_date, 1, 4))) |>
+  select(tmdb_id = id, title, year)
+
+nrow(tmdb)
+```
+
+## Step 2: Turn each title into an RT web address
+
+RT addresses are the title in lower case with `_` between words, sometimes with the
+year at the end. For example, *Oppenheimer* (2023) is
+`rottentomatoes.com/m/oppenheimer_2023`. Four movies have addresses that can't be
+guessed from the title, so they are typed in by hand.
+
+```{r urls}
+make_slug <- function(title) {
+  title |>
+    str_to_lower() |>
+    str_replace_all("&", "and") |>
+    str_remove_all("['’.*]") |>
+    str_replace_all("[^a-z0-9]+", "_") |>
+    str_remove_all("^_|_$")
+}
+
+rt_overrides <- tribble(
+  ~tmdb_id, ~override,
+  140607,   "star_wars_episode_vii_the_force_awakens",
+  514847,   "the_hunt_2019",
+  531219,   "the_witches_2020",
+  617126,   "the_fantastic_four_first_steps"
+)
+
+make_slug("Deadpool & Wolverine")
+```
+
+## Step 3: Scrape one movie
+
+For each movie we try the address with the year first (`title_2023`), then without it
+(`title`). We keep the first page whose release year is within one year of TMDB's,
+so we don't pick up an older movie with the same name.
+
+* **Scores** come from the data block behind RT's scorecard. We use the verified
+  audience score when RT shows one, and otherwise the all-audience score.
+* **Studio, release date and box office** come from the page's "Movie Info" section.
+
+```{r scrape-function}
+get_page <- function(slug) {
+  Sys.sleep(1)                                    # 1 request per second
+  resp <- request(paste0("https://www.rottentomatoes.com/m/", slug)) |>
+    req_error(is_error = \(r) FALSE) |>
+    req_perform()
+  if (resp_status(resp) != 200) return(NULL)      # no page at this address
+  read_html(resp_body_string(resp))
+}
+
+find_dates <- function(text) {                    # "Jul 21, 2023, Wide" -> 2023-07-21
+  as.Date(str_extract_all(text, "[A-Z][a-z]{2} \\d{1,2}, \\d{4}")[[1]], "%b %d, %Y")
+}
+
+pct <- function(x) if (is.null(x) || x == "") NA_real_ else parse_number(x)
+
+scrape_movie <- function(title, year, override) {
+  slug <- make_slug(title)
+  for (s in unique(na.omit(c(override, paste0(slug, "_", year), slug)))) {
+    page <- get_page(s)
+    if (is.null(page)) next
+
+    # "Movie Info" section: labels like "Distributor" and their values
+    info   <- html_elements(page, "div.category-wrap")
+    labels <- info |> html_element("[data-qa='item-label']") |> html_text2()
+    values <- info |> html_element("dd") |> html_text2() |> str_squish()
+    get_info <- function(label) values[match(label, labels)]
+
+    theaters  <- find_dates(get_info("Release Date (Theaters)"))
+    streaming <- find_dates(get_info("Release Date (Streaming)"))
+
+    # Is this the right movie? (hand-typed addresses are trusted)
+    rt_years <- as.integer(format(c(theaters, streaming), "%Y"))
+    right_movie <- isTRUE(s == override) || any(abs(rt_years - year) <= 1, na.rm = TRUE)
+    if (!right_movie) next
+
+    scores   <- page |> html_element("#media-scorecard-json") |> html_text() |> fromJSON()
+    verified <- scores$overlay$audienceVerified$scorePercent
+    audience <- if (!is.null(verified) && verified != "") verified else scores$audienceScore$scorePercent
+
+    return(tibble(
+      rt_url                  = paste0("https://www.rottentomatoes.com/m/", s),
+      theatrical_release_date = if (all(is.na(theaters))) as.Date(NA) else min(theaters, na.rm = TRUE),
+      critic_score            = pct(scores$criticsScore$scorePercent),
+      audience_score          = pct(audience),
+      critic_reviews          = scores$criticsScore$reviewCount %||% NA,
+      distributor             = get_info("Distributor"),
+      production_companies    = get_info("Production Co"),
+      box_office              = get_info("Box Office (Gross USA)")
+    ))
+  }
+  tibble(rt_url = NA_character_)                  # no matching page found
+}
+```
+
+## Step 4: Scrape all the movies
+
+This takes about 5 minutes. `cache = TRUE` saves the result, so knitting again
+doesn't scrape again.
+
+```{r scrape, cache = TRUE}
+rt_raw <- tmdb |>
+  left_join(rt_overrides, by = "tmdb_id") |>
+  mutate(rt = pmap(list(title, year, override), scrape_movie, .progress = TRUE)) |>
+  unnest(rt)
+```
+
+## Step 5: Clean
+
+* Keep only movies with **both** a critic and an audience score.
+* Remove duplicates.
+* **Released in theaters**: RT lists a theatrical release date or a US box office
+  gross.
+* **Studio**: RT writes the same distributor several ways ("Walt Disney",
+  "Disney/Pixar"), so names are grouped. 20th Century Fox stays separate because it
+  was independent until 2019. If a theatrical movie has no distributor listed, its
+  production companies are used.
+* **Score gap**: audience score minus critic score (positive = audiences liked it
+  more).
+
+```{r clean}
+studio_of <- function(x) {
+  x <- str_to_lower(x)
+  case_when(
+    str_detect(x, "20th century fox")                                 ~ "20th Century Fox",
+    str_detect(x, "disney|pixar|20th century studios|searchlight|marvel studios") ~ "Disney",
+    str_detect(x, "warner|new line|dc films|dc entertainment")        ~ "Warner Bros.",
+    str_detect(x, "universal|focus features|illumination|dreamworks") ~ "Universal",
+    str_detect(x, "sony|columbia")                                    ~ "Sony",
+    str_detect(x, "paramount")                                        ~ "Paramount",
+    str_detect(x, "lionsgate|summit")                                 ~ "Lionsgate",
+    str_detect(x, "mgm|metro-goldwyn|united artists|amazon")          ~ "Amazon MGM",
+    str_detect(x, "netflix")                                          ~ "Netflix",
+    str_detect(x, "a24")                                              ~ "A24"
+  )
+}
+
+rotten_tomatoes <- rt_raw |>
+  filter(!is.na(critic_score), !is.na(audience_score)) |>
+  distinct(tmdb_id, .keep_all = TRUE) |>
+  mutate(
+    released_in_theaters = !is.na(theatrical_release_date) | !is.na(box_office),
+    studio = coalesce(studio_of(distributor), distributor),
+    studio = if_else(is.na(studio) & released_in_theaters, studio_of(production_companies), studio),
+    signed_gap   = audience_score - critic_score,
+    absolute_gap = abs(signed_gap)
+  ) |>
+  select(tmdb_id, title, theatrical_release_date, critic_score, audience_score,
+         critic_reviews, studio, released_in_theaters, signed_gap, absolute_gap)
+
+write_csv(rotten_tomatoes, output_file, na = "")   # blank cells instead of "NA"
+
+nrow(rotten_tomatoes)
+```
+
+## Step 6: Check the data
+
+Movies that were dropped (no RT page found, or missing a score):
+
+```{r dropped}
+rt_raw |>
+  filter(is.na(critic_score) | is.na(audience_score)) |>
+  select(title, year, rt_url, critic_score, audience_score)
+```
+
+Validation checks (every count should be 0):
+
+```{r checks}
+tibble(
+  check = c("Missing critic score", "Missing audience score",
+            "Score outside 0-100", "Duplicate movie", "Gap calculated wrong"),
+  problems = c(
+    sum(is.na(rotten_tomatoes$critic_score)),
+    sum(is.na(rotten_tomatoes$audience_score)),
+    sum(!between(rotten_tomatoes$critic_score, 0, 100) | !between(rotten_tomatoes$audience_score, 0, 100)),
+    sum(duplicated(rotten_tomatoes$tmdb_id)),
+    sum(rotten_tomatoes$signed_gap != rotten_tomatoes$audience_score - rotten_tomatoes$critic_score)
+  )
+)
+```
+
+Summary:
+
+```{r summary}
+rotten_tomatoes |> select(critic_score, audience_score, absolute_gap, critic_reviews) |> summary()
+rotten_tomatoes |> count(studio, sort = TRUE)
+rotten_tomatoes |> count(released_in_theaters)
+rotten_tomatoes |> arrange(desc(absolute_gap)) |> select(title, critic_score, audience_score, signed_gap) |> head(10)
+```
