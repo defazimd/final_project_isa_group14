@@ -1,0 +1,219 @@
+tmdb_id,title,theatrical_release_date,critic_score,audience_score,critic_reviews,studio,released_in_theaters,signed_gap,absolute_gap
+131634,The Hunger Games: Mockingjay - Part 2,2015-11-20,70,66,293,Lionsgate,TRUE,-4,4
+99861,Avengers: Age of Ultron,2015-05-01,75,82,375,Disney,TRUE,7,7
+76341,Mad Max: Fury Road,2015-05-15,97,86,440,Warner Bros.,TRUE,-11,11
+150540,Inside Out,2015-06-19,98,89,386,Disney,TRUE,-9,9
+286217,The Martian,2015-10-02,91,91,389,20th Century Fox,TRUE,0,0
+281957,The Revenant,2016-01-08,78,84,402,20th Century Fox,TRUE,6,6
+216015,Fifty Shades of Grey,2015-02-13,25,41,280,Universal,TRUE,16,16
+158852,Tomorrowland,2015-05-22,49,50,304,Disney,TRUE,1,1
+270303,It Follows,2015-03-27,95,66,272,Radius TWC,TRUE,-29,29
+150689,Cinderella,2015-03-13,83,78,253,Disney,TRUE,-5,5
+102899,Ant-Man,2015-07-17,83,85,342,Disney,TRUE,2,2
+140607,Star Wars: The Force Awakens,2015-12-18,93,84,448,Disney,TRUE,-9,9
+206647,Spectre,2015-11-06,63,62,373,Sony,TRUE,-1,1
+273481,Sicario,2015-10-02,91,85,279,Lionsgate,TRUE,-6,6
+135397,Jurassic World,2015-06-12,72,78,360,Universal,TRUE,6,6
+207703,Kingsman: The Secret Service,2015-02-13,75,84,263,20th Century Fox,TRUE,9,9
+87101,Terminator Genisys,2015-07-01,26,52,278,Paramount,TRUE,26,26
+257344,Pixels,2015-07-24,18,46,204,Sony,TRUE,28,28
+105864,The Good Dinosaur,2015-11-25,76,64,220,Disney,TRUE,-12,12
+205775,In the Heart of the Sea,2015-12-11,42,54,236,Warner Bros.,TRUE,12,12
+271110,Captain America: Civil War,2016-05-06,90,89,434,Disney,TRUE,-1,1
+269149,Zootopia,2016-03-04,98,92,297,Disney,TRUE,-6,6
+329865,Arrival,2016-11-11,94,83,441,Paramount,TRUE,-11,11
+313369,La La Land,2016-12-25,91,82,472,Lionsgate,TRUE,-9,9
+293660,Deadpool,2016-02-12,85,90,345,20th Century Fox,TRUE,5,5
+209112,Batman v Superman: Dawn of Justice,2016-03-25,28,63,439,Warner Bros.,TRUE,35,35
+284052,Doctor Strange,2016-11-04,89,86,385,Disney,TRUE,-3,3
+335797,Sing,2016-12-21,71,73,186,Universal,TRUE,2,2
+324786,Hacksaw Ridge,2016-11-04,84,92,279,Lionsgate,TRUE,8,8
+246655,X-Men: Apocalypse,2016-05-27,47,64,344,20th Century Fox,TRUE,17,17
+259316,Fantastic Beasts and Where to Find Them,2016-11-18,74,79,342,Warner Bros.,TRUE,5,5
+330459,Rogue One: A Star Wars Story,2016-12-16,84,87,460,Disney,TRUE,3,3
+296096,Me Before You,2016-06-03,55,73,176,Warner Bros.,TRUE,18,18
+376867,Moonlight,2016-11-18,98,79,401,A24,TRUE,-19,19
+278154,Ice Age: Collision Course,2016-07-22,18,38,120,20th Century Fox,TRUE,20,20
+381284,Hidden Figures,2017-01-06,93,93,322,20th Century Fox,TRUE,0,0
+259693,The Conjuring 2,2016-06-10,80,82,254,Warner Bros.,TRUE,2,2
+297761,Suicide Squad,2016-08-05,26,58,396,Warner Bros.,TRUE,32,32
+47933,Independence Day: Resurgence,2016-06-24,29,30,231,20th Century Fox,TRUE,1,1
+291805,Now You See Me 2,2016-06-10,33,53,195,Lionsgate,TRUE,20,20
+335984,Blade Runner 2049,2017-10-06,88,88,441,Warner Bros.,TRUE,0,0
+315635,Spider-Man: Homecoming,2017-07-07,92,87,396,Sony,TRUE,-5,5
+354912,Coco,2017-11-22,97,94,357,Disney,TRUE,-3,3
+419430,Get Out,2017-02-24,98,86,403,Universal,TRUE,-12,12
+263115,Logan,2017-03-03,93,91,429,20th Century Fox,TRUE,-2,2
+284053,Thor: Ragnarok,2017-11-03,93,87,437,Disney,TRUE,-6,6
+339403,Baby Driver,2017-06-28,92,86,396,Sony,TRUE,-6,6
+283995,Guardians of the Galaxy Vol. 2,2017-05-05,85,87,421,Disney,TRUE,2,2
+181808,Star Wars: The Last Jedi,2017-12-15,91,41,483,Disney,TRUE,-50,50
+374720,Dunkirk,2017-07-21,92,81,469,Warner Bros.,TRUE,-11,11
+324552,John Wick: Chapter 2,2017-02-10,89,85,283,Lionsgate,TRUE,-4,4
+293167,Kong: Skull Island,2017-03-10,75,70,390,Warner Bros.,TRUE,-5,5
+321612,Beauty and the Beast,2017-03-17,71,79,380,Disney,TRUE,8,8
+126889,Alien: Covenant,2017-05-19,65,55,406,20th Century Fox,TRUE,-10,10
+398818,Call Me by Your Name,2018-01-19,95,86,365,Sony,TRUE,-9,9
+281338,War for the Planet of the Apes,2017-07-14,94,84,361,20th Century Fox,TRUE,-10,10
+346364,It,2017-09-08,85,84,391,Warner Bros.,TRUE,-1,1
+141052,Justice League,2017-11-17,39,66,411,Warner Bros.,TRUE,27,27
+260514,Cars 3,2017-06-16,70,69,233,Disney,TRUE,-1,1
+274855,Geostorm,2017-10-20,18,35,96,Warner Bros.,TRUE,17,17
+299536,Avengers: Infinity War,2018-04-27,85,92,486,Disney,TRUE,7,7
+324857,Spider-Man: Into the Spider-Verse,2018-12-14,97,93,397,Sony,TRUE,-4,4
+360920,The Grinch,2018-11-09,60,54,197,Universal,TRUE,-6,6
+337167,Fifty Shades Freed,2018-02-09,11,38,192,Universal,TRUE,27,27
+447332,A Quiet Place,2018-04-06,96,83,386,Paramount,TRUE,-13,13
+284054,Black Panther,2018-02-16,96,79,526,Disney,TRUE,-17,17
+493922,Hereditary,2018-06-08,90,72,385,A24,TRUE,-18,18
+345940,The Meg,2018-08-10,47,44,311,Warner Bros.,TRUE,-3,3
+383498,Deadpool 2,2018-05-18,83,85,418,20th Century Fox,TRUE,2,2
+490132,Green Book,2018-11-21,77,92,360,Universal,TRUE,15,15
+333339,Ready Player One,2018-03-29,71,77,443,Warner Bros.,TRUE,6,6
+363088,Ant-Man and the Wasp,2018-07-06,87,78,445,Disney,TRUE,-9,9
+353081,Mission: Impossible - Fallout,2018-07-27,98,89,444,Paramount,TRUE,-9,9
+439079,The Nun,2018-09-07,24,35,206,Warner Bros.,TRUE,11,11
+345887,The Equalizer 2,2018-07-20,52,62,210,Sony,TRUE,10,10
+351286,Jurassic World: Fallen Kingdom,2018-06-22,47,48,431,Universal,TRUE,1,1
+404368,Ralph Breaks the Internet,2018-11-21,88,64,274,Disney,TRUE,-24,24
+335983,Venom,2018-10-05,31,80,365,Sony,TRUE,49,49
+300668,Annihilation,2018-02-23,88,67,332,Paramount,TRUE,-21,21
+260513,Incredibles 2,2018-06-15,93,84,385,Disney,TRUE,-9,9
+299534,Avengers: Endgame,2019-04-26,94,96,553,Disney,TRUE,2,2
+429617,Spider-Man: Far From Home,2019-07-02,91,95,453,Sony,TRUE,4,4
+475557,Joker,2019-10-04,68,89,599,Warner Bros.,TRUE,21,21
+466272,Once Upon a Time in... Hollywood,2019-07-26,86,70,581,Sony,TRUE,-16,16
+546554,Knives Out,2019-11-27,97,92,472,Lionsgate,TRUE,-5,5
+331482,Little Women,2019-12-25,95,92,441,Sony,TRUE,-3,3
+330457,Frozen II,2019-11-22,77,92,342,Disney,TRUE,15,15
+373571,Godzilla: King of the Monsters,2019-05-31,42,83,350,Warner Bros.,TRUE,41,41
+512200,Jumanji: The Next Level,2019-12-13,71,87,249,Sony,TRUE,16,16
+301528,Toy Story 4,2019-06-21,96,94,460,Disney,TRUE,-2,2
+530915,1917,2020-01-10,88,88,474,Universal,TRUE,0,0
+474350,It Chapter Two,2019-09-06,62,78,382,Warner Bros.,TRUE,16,16
+299537,Captain Marvel,2019-03-08,79,45,544,Disney,TRUE,-34,34
+420818,The Lion King,2019-07-19,52,88,434,Disney,TRUE,36,36
+458156,John Wick: Chapter 3 - Parabellum,2019-05-17,89,95,357,Lionsgate,TRUE,6,6
+166428,How to Train Your Dragon: The Hidden World,2019-02-22,90,87,271,Universal,TRUE,-3,3
+508965,Klaus,2019-11-08,95,96,80,Netflix,TRUE,1,1
+359724,Ford v Ferrari,2019-11-15,92,98,364,20th Century Fox,TRUE,6,6
+530385,Midsommar,2019-07-03,83,63,413,A24,TRUE,-20,20
+181812,Star Wars: The Rise of Skywalker,2019-12-20,51,86,522,Disney,TRUE,35,35
+577922,Tenet,2020-09-03,70,76,380,Warner Bros.,TRUE,6,6
+508442,Soul,2024-01-12,95,88,357,Disney,TRUE,-7,7
+38700,Bad Boys for Life,2020-01-17,76,96,270,Sony,TRUE,20,20
+448119,Dolittle,2020-01-17,15,76,241,Universal,TRUE,61,61
+522627,The Gentlemen,2020-01-24,75,84,277,STX Films,TRUE,9,9
+454626,Sonic the Hedgehog,2020-02-14,64,93,255,Paramount,TRUE,29,29
+529203,The Croods: A New Age,2020-11-25,76,94,157,Universal,TRUE,18,18
+508439,Onward,2020-03-06,88,95,347,Disney,TRUE,7,7
+514847,The Hunt,2020-03-13,57,66,276,Universal,TRUE,9,9
+495764,Birds of Prey (and the Fantabulous Emancipation of One Harley Quinn),2020-02-07,79,78,450,Warner Bros.,TRUE,-1,1
+464052,Wonder Woman 1984,2020-12-25,57,73,455,Warner Bros.,TRUE,16,16
+545609,Extraction,,67,72,221,Netflix,FALSE,5,5
+446893,Trolls World Tour,2020-04-10,72,57,160,Universal,TRUE,-15,15
+516486,Greyhound,,77,77,239,,FALSE,0,0
+497582,Enola Holmes,,91,71,210,,FALSE,-20,20
+531219,Roald Dahl's The Witches,,50,32,185,,FALSE,-18,18
+600354,The Father,2021-02-26,98,88,297,Sony,TRUE,-10,10
+524047,Greenland,,78,63,161,,FALSE,-15,15
+587792,Palm Springs,2020-07-10,95,89,254,Hulu,TRUE,-6,6
+582014,Promising Young Woman,2020-12-25,90,87,425,Universal,TRUE,-3,3
+438631,Dune,2021-10-22,83,90,512,Warner Bros.,TRUE,7,7
+634649,Spider-Man: No Way Home,2021-12-17,93,97,430,Sony,TRUE,4,4
+566525,Shang-Chi and the Legend of the Ten Rings,2021-09-03,92,98,344,Disney,TRUE,6,6
+497698,Black Widow,2021-07-09,79,91,462,Disney,TRUE,12,12
+370172,No Time to Die,,83,88,428,Amazon MGM,TRUE,5,5
+436969,The Suicide Squad,2021-08-06,90,82,384,Warner Bros.,TRUE,-8,8
+527774,Raya and the Last Dragon,2021-03-05,93,97,303,Disney,TRUE,4,4
+512195,Red Notice,2021-11-05,36,92,174,Netflix,TRUE,56,56
+568124,Encanto,2021-11-24,92,93,209,Disney,TRUE,1,1
+791373,Zack Snyder's Justice League,,71,92,313,,FALSE,21,21
+524434,Eternals,2021-11-05,48,77,416,Disney,TRUE,29,29
+550988,Free Guy,2021-08-13,80,94,295,Disney,TRUE,14,14
+615457,Nobody,2021-03-26,83,94,287,Universal,TRUE,11,11
+646380,Don't Look Up,2021-12-10,56,78,305,Netflix,TRUE,22,22
+399566,Godzilla vs. Kong,2021-03-31,75,91,391,Warner Bros.,TRUE,16,16
+637649,Wrath of Man,2021-05-07,68,90,260,Amazon MGM,TRUE,22,22
+580489,Venom: Let There Be Carnage,2021-10-01,58,83,282,Sony,TRUE,25,25
+438695,Sing 2,2021-12-22,72,98,134,Universal,TRUE,26,26
+337404,Cruella,2021-05-28,75,97,415,Disney,TRUE,22,22
+508943,Luca,2024-03-22,91,85,308,Disney,TRUE,-6,6
+414906,The Batman,2022-03-04,85,87,526,Warner Bros.,TRUE,2,2
+453395,Doctor Strange in the Multiverse of Madness,2022-05-06,73,85,464,Disney,TRUE,12,12
+760104,X,2022-03-18,94,76,229,A24,TRUE,-18,18
+76600,Avatar: The Way of Water,2022-12-16,76,92,454,Disney,TRUE,16,16
+505642,Black Panther: Wakanda Forever,2022-11-11,84,93,451,Disney,TRUE,9,9
+361743,Top Gun: Maverick,2022-05-27,96,99,476,Paramount,TRUE,3,3
+545611,Everything Everywhere All at Once,2022-04-08,93,79,407,A24,TRUE,-14,14
+718930,Bullet Train,2022-08-05,53,76,340,Sony,TRUE,23,23
+508947,Turning Red,2024-02-09,95,67,291,Disney,TRUE,-28,28
+315162,Puss in Boots: The Last Wish,2022-12-21,95,94,196,Universal,TRUE,-1,1
+616037,Thor: Love and Thunder,2022-07-08,64,76,449,Disney,TRUE,12,12
+913290,Barbarian,2022-09-09,92,70,212,Disney,TRUE,-22,22
+985939,Fall,2022-08-12,80,79,153,Lionsgate,TRUE,-1,1
+338953,Fantastic Beasts: The Secrets of Dumbledore,2022-04-15,46,83,246,Warner Bros.,TRUE,37,37
+526896,Morbius,2022-04-01,15,71,288,Sony,TRUE,56,56
+899112,Violent Night,2022-12-02,74,88,215,Universal,TRUE,14,14
+507086,Jurassic World Dominion,2022-06-10,28,77,405,Universal,TRUE,49,49
+629542,The Bad Guys,2022-04-22,87,93,174,Universal,TRUE,6,6
+661374,Glass Onion: A Knives Out Mystery,2022-11-23,91,92,437,Netflix,TRUE,1,1
+695721,The Hunger Games: The Ballad of Songbirds & Snakes,2023-11-17,64,89,245,Lionsgate,TRUE,25,25
+872585,Oppenheimer,2023-07-21,93,91,510,Universal,TRUE,-2,2
+385687,Fast X,2023-05-19,56,84,314,Universal,TRUE,28,28
+569094,Spider-Man: Across the Spider-Verse,2023-06-02,95,95,398,Sony,TRUE,0,0
+447365,Guardians of the Galaxy Vol. 3,2023-05-05,82,94,409,Disney,TRUE,12,12
+346698,Barbie,2023-07-21,88,83,509,Warner Bros.,TRUE,-5,5
+502356,The Super Mario Bros. Movie,2023-04-05,58,95,293,Universal,TRUE,37,37
+603692,John Wick: Chapter 4,2023-03-24,94,93,384,Lionsgate,TRUE,-1,1
+1008042,Talk to Me,2023-07-28,94,83,300,A24,TRUE,-11,11
+466420,Killers of the Flower Moon,2023-10-20,93,84,476,Paramount,TRUE,-9,9
+572802,Aquaman and the Lost Kingdom,2023-12-22,33,79,212,Warner Bros.,TRUE,46,46
+840430,The Holdovers,2023-11-10,97,92,364,Universal,TRUE,-5,5
+640146,Ant-Man and the Wasp: Quantumania,2023-02-17,46,81,414,Disney,TRUE,35,35
+493529,Dungeons & Dragons: Honor Among Thieves,2023-03-31,91,92,317,Paramount,TRUE,1,1
+609681,The Marvels,2023-11-10,63,79,377,Disney,TRUE,16,16
+575264,Mission: Impossible - Dead Reckoning Part One,2023-07-12,96,94,438,Paramount,TRUE,-2,2
+792307,Poor Things,2023-12-08,92,80,378,Disney,TRUE,-12,12
+787699,Wonka,2023-12-15,82,90,332,Warner Bros.,TRUE,8,8
+298618,The Flash,2023-06-16,63,81,388,Warner Bros.,TRUE,18,18
+934433,Scream VI,2023-03-10,77,90,317,Paramount,TRUE,13,13
+693134,Dune: Part Two,2024-03-01,92,95,466,Warner Bros.,TRUE,3,3
+533535,Deadpool & Wolverine,2024-07-26,77,94,421,Disney,TRUE,17,17
+1184918,The Wild Robot,2024-09-27,97,98,261,Universal,TRUE,1,1
+1022789,Inside Out 2,2024-06-14,91,94,329,Disney,TRUE,3,3
+426063,Nosferatu,2024-12-25,85,73,385,Universal,TRUE,-12,12
+933260,The Substance,2024-09-20,89,76,380,MUBI,TRUE,-13,13
+402431,Wicked,2024-11-22,88,95,407,Universal,TRUE,7,7
+845781,Red One,2024-11-15,29,89,186,Amazon MGM,TRUE,60,60
+558449,Gladiator II,2024-11-22,70,80,408,Paramount,TRUE,10,10
+786892,Furiosa: A Mad Max Saga,2024-05-24,90,88,426,Warner Bros.,TRUE,-2,2
+939243,Sonic the Hedgehog 3,2024-12-20,86,95,152,Paramount,TRUE,9,9
+1064213,Anora,2024-11-08,93,84,356,NEON,TRUE,-9,9
+823464,Godzilla x Kong: The New Empire,2024-03-29,54,89,251,Warner Bros.,TRUE,35,35
+1241982,Moana 2,2024-11-27,61,85,246,Disney,TRUE,24,24
+912649,Venom: The Last Dance,2024-10-25,40,79,225,Sony,TRUE,39,39
+866398,The Beekeeper,2024-01-12,71,92,181,Amazon MGM,TRUE,21,21
+937287,Challengers,2024-04-26,88,76,380,Amazon MGM,TRUE,-12,12
+762441,A Quiet Place: Day One,2024-06-28,86,72,288,Paramount,TRUE,-14,14
+519182,Despicable Me 4,2024-07-03,56,86,166,Universal,TRUE,30,30
+1011985,Kung Fu Panda 4,2024-03-08,71,84,164,Universal,TRUE,13,13
+755898,War of the Worlds,,4,20,49,Universal,FALSE,16,16
+617126,The Fantastic 4: First Steps,2025-07-25,86,90,408,Disney,TRUE,4,4
+986056,Thunderbolts*,2025-05-02,88,93,385,Disney,TRUE,5,5
+83533,Avatar: Fire and Ash,2025-12-19,65,89,364,Disney,TRUE,24,24
+1084242,Zootopia 2,2025-11-26,92,95,228,Disney,TRUE,3,3
+1368166,The Housemaid,2025-12-19,74,92,202,Lionsgate,TRUE,18,18
+1233413,Sinners,2025-04-18,97,96,440,Warner Bros.,TRUE,-1,1
+1078605,Weapons,2025-08-08,93,85,401,Warner Bros.,TRUE,-8,8
+1061474,Superman,2025-07-11,83,90,508,Warner Bros.,TRUE,7,7
+911430,F1,2025-06-27,82,97,369,Warner Bros.,TRUE,15,15
+1054867,One Battle After Another,2025-09-26,94,85,447,Warner Bros.,TRUE,-9,9
+575265,Mission: Impossible - The Final Reckoning,2025-05-23,80,88,428,Paramount,TRUE,8,8
+822119,Captain America: Brave New World,2025-02-14,46,75,368,Disney,TRUE,29,29
+803796,KPop Demon Hunters,2025-06-20,92,99,107,Netflix,TRUE,7,7
+950387,A Minecraft Movie,2025-04-04,47,84,194,Warner Bros.,TRUE,37,37
+1234821,Jurassic World Rebirth,2025-07-02,50,70,406,Universal,TRUE,20,20
+1087192,How to Train Your Dragon,2025-06-13,78,97,258,Universal,TRUE,19,19
+1197306,A Working Man,2025-03-28,46,87,164,Amazon MGM,TRUE,41,41
+541671,Ballerina,2025-06-06,75,92,305,Lionsgate,TRUE,17,17
