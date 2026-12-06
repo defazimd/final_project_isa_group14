@@ -1,0 +1,205 @@
+---
+title: "01c - Structured Text Extraction from Wikipedia Reception (GitHub-Connected)"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
+library(tidyverse)
+library(httr2)
+library(jsonlite)
+```
+
+## 1. Load 220-Movie Base Dataset Directly from GitHub
+Reads `movies_base_2015_2025.csv` directly from your repository (`defazimd/final_project_isa_group14`) with a local fallback so the script works from any machine or working directory.
+
+```{r load-movies}
+local_file <- if (file.exists("movie_base_.csv")) {
+  "movie_base_.csv"
+} else {
+  "data/raw/movie_base_.csv"
+}
+
+github_raw_url <- "https://raw.githubusercontent.com/defazimd/final_project_isa_group14/main/data/raw/movie_base_.csv"
+
+movies <- if (file.exists(local_file)) {
+  read_csv(local_file, show_col_types = FALSE)
+} else {
+  read_csv(github_raw_url, show_col_types = FALSE)
+}
+
+MAX_MOVIES <- 220
+movies_to_run <- movies |> slice_head(n = min(MAX_MOVIES, nrow(movies)))
+
+cat("Total rows loaded:", nrow(movies), "| Rows queued for extraction:", nrow(movies_to_run), "\n")
+```
+
+## 2. Fetch Wikipedia "Reception" Section Text (MediaWiki API — No Key Needed)
+Queries Wikipedia's public API by title and release year to retrieve each film's unstructured Reception text.
+
+```{r wiki-fetch}
+get_wiki_reception <- function(title, year) {
+  ua <- "ISA401_Group14_Project/1.0 (https://github.com/defazimd/final_project_isa_group14)"
+  
+  search_query <- paste0(title, " ", year, " film")
+  search_resp <- tryCatch({
+    request("https://en.wikipedia.org/w/api.php") |>
+      req_user_agent(ua) |>
+      req_url_query(action = "query", list = "search", srsearch = search_query, format = "json") |>
+      req_perform() |>
+      resp_body_json()
+  }, error = function(e) NULL)
+  
+  if (is.null(search_resp) || length(search_resp$query$search) == 0) {
+    return(tibble(wiki_title = NA_character_, reception_text = NA_character_, wiki_status = "no_page_found"))
+  }
+  
+  page_title <- search_resp$query$search[[1]]$title
+  
+  sec_resp <- tryCatch({
+    request("https://en.wikipedia.org/w/api.php") |>
+      req_user_agent(ua) |>
+      req_url_query(action = "parse", page = page_title, prop = "sections", format = "json") |>
+      req_perform() |>
+      resp_body_json()
+  }, error = function(e) NULL)
+  
+  sections <- sec_resp$parse$sections
+  rec_idx <- NULL
+  for (s in sections) {
+    if (grepl("Reception|Critical response", s$line, ignore.case = TRUE)) {
+      rec_idx <- s$index
+      break
+    }
+  }
+  
+  if (is.null(rec_idx)) {
+    return(tibble(wiki_title = page_title, reception_text = NA_character_, wiki_status = "no_reception_section"))
+  }
+  
+  text_resp <- tryCatch({
+    request("https://en.wikipedia.org/w/api.php") |>
+      req_user_agent(ua) |>
+      req_url_query(action = "parse", page = page_title, section = rec_idx, prop = "wikitext", format = "json") |>
+      req_perform() |>
+      resp_body_json()
+  }, error = function(e) NULL)
+  
+  raw_text <- text_resp$parse$wikitext$`*` %||% ""
+  clean_text <- raw_text |>
+    str_remove_all("\\{\\{[^\\}]+\\}\\}") |>
+    str_remove_all("\\[\\[[^\\|\\]]+\\|") |>
+    str_remove_all("\\[\\[|\\]\\]|'''|''") |>
+    str_squish()
+  
+  tibble(wiki_title = page_title, reception_text = clean_text, wiki_status = "ok")
+}
+
+wiki_data <- movies_to_run |>
+  mutate(wiki = map2(title, year, ~{
+    Sys.sleep(0.25) # Polite rate limiting (~55 seconds for 220 rows)
+    get_wiki_reception(.x, .y)
+  })) |>
+  unnest(wiki)
+
+table(wiki_data$wiki_status)
+```
+
+## 3. Structured Extraction via Regex (`stringr`)
+Extracts Rotten Tomatoes approval %, CinemaScore letter grade, Metacritic score, critic consensus tone, and audience-gap flags directly from Wikipedia's Reception prose with no API key required.
+
+```{r regex-extract}
+extracted_reception <- wiki_data |>
+  mutate(
+    # 1. Rotten Tomatoes critic approval percentage
+    rt_wiki_pct = str_extract(
+      reception_text,
+      "\\d{1,3}(?=%(?:\\s+of\\s+\\d+|\\s+approval|\\s+positive|\\s+based\\s+on))"
+    ) |> as.numeric(),
+    
+    # 2. CinemaScore letter grade (e.g., "grade of A+", "CinemaScore of B", 'an "A-"')
+    cinemascore = str_extract(
+      reception_text,
+      "(?<=grade of |CinemaScore of |an? )\"?[A-F][+-]?\"?"
+    ) |>
+      str_remove_all("\"") |>
+      str_trim(),
+    
+    # Convert CinemaScore letter grade to numeric 4.0 GPA scale
+    cinemascore_numeric = case_when(
+      cinemascore %in% c("A+", "A") ~ 4.0,
+      cinemascore == "A-" ~ 3.7,
+      cinemascore == "B+" ~ 3.3,
+      cinemascore == "B"  ~ 3.0,
+      cinemascore == "B-" ~ 2.7,
+      cinemascore == "C+" ~ 2.3,
+      cinemascore == "C"  ~ 2.0,
+      cinemascore == "D+" ~ 1.3,
+      cinemascore == "D"  ~ 1.0,
+      cinemascore == "F"  ~ 0.0,
+      TRUE ~ NA_real_
+    ),
+    
+    # 3. Metacritic weighted average score (e.g., "74 out of 100")
+    metacritic_wiki_score = str_extract(
+      reception_text,
+      "\\d{1,3}(?=\\s+out of 100)"
+    ) |> as.numeric(),
+    
+    # 4. Critic consensus tone extracted from Reception prose
+    critic_consensus_tone = case_when(
+      is.na(reception_text) ~ NA_character_,
+      str_detect(reception_text, regex("universal acclaim|overwhelmingly positive|widespread acclaim", ignore_case = TRUE)) ~ "Universal Acclaim",
+      str_detect(reception_text, regex("generally positive|positive reviews|favorable reviews", ignore_case = TRUE)) ~ "Generally Positive",
+      str_detect(reception_text, regex("mixed or average|mixed reviews|polarized|divided", ignore_case = TRUE)) ~ "Mixed",
+      str_detect(reception_text, regex("generally negative|negative reviews|unfavorable|panned", ignore_case = TRUE)) ~ "Negative",
+      TRUE ~ "Other / Unclassified"
+    ),
+    
+    # 5. Flag if text explicitly contrasts audience reaction against critics
+    mentions_audience_gap = str_detect(
+      reception_text,
+      regex("(audiences|viewers|fans).{0,80}(more positive|disagreed|divided|contrasted|praised|loved|embraced)", ignore_case = TRUE)
+    ),
+    
+    # 6. First two sentences of Reception section as verbatim evidence
+    evidence_phrase = str_extract(reception_text, "^([^.!?]+[.!?]){1,2}") |> str_squish(),
+    
+    # Standardized join key for merging with your API and web-scraped GitHub files
+    title_clean = str_to_lower(str_trim(title))
+  ) |>
+  select(-reception_text)
+```
+
+## 4. Save Outputs to Repo Folders (`data/raw/` & `data/clean/`) for Git Commit & Push
+
+```{r save-and-validate}
+dir.create("data/raw", showWarnings = FALSE, recursive = TRUE)
+dir.create("data/clean", showWarnings = FALSE, recursive = TRUE)
+
+write_csv(extracted_reception, "data/raw/wiki_extracted_reception_220.csv")
+write_csv(extracted_reception, "data/clean/reception_clean_220.csv")
+
+# Export 30-row hand-check sample for manual accuracy audit
+set.seed(401)
+hand_check <- extracted_reception |>
+  filter(wiki_status == "ok") |>
+  slice_sample(n = min(30, nrow(extracted_reception))) |>
+  mutate(human_verified_correct = NA)
+
+write_csv(hand_check, "data/raw/wiki_hand_check_220.csv")
+
+# Validation summary table
+validation_summary <- extracted_reception |>
+  summarise(
+    total_movies = n(),
+    wiki_matched = sum(wiki_status == "ok", na.rm = TRUE),
+    rt_extracted = sum(!is.na(rt_wiki_pct)),
+    cinemascore_extracted = sum(!is.na(cinemascore)),
+    metacritic_extracted = sum(!is.na(metacritic_wiki_score)),
+    audience_gap_flagged = sum(mentions_audience_gap, na.rm = TRUE),
+    short_title_warnings = sum(nchar(title) <= 2)
+  )
+
+print(validation_summary)
+```
