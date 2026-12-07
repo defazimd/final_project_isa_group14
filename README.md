@@ -106,8 +106,23 @@ The observations that break an expected rule (impossible values, duplicates, inv
 codes, failed joins). Produced in `markdowns/04_validate.Rmd`.
 
 | Rule | Rows that break it | What we did |
+| Rule | Rows that break it | What we did |
 |---|---|---|
-|---|---|---|
+| Duplicate movie IDs | 0 | None found. |
+| Missing movie IDs | 0 | None found. |
+| Missing release years | 0 | None found. |
+| Invalid release years | 0 | None found. |
+| Invalid critic scores | 0 | None found. |
+| Invalid audience scores | 0 | None found. |
+| Invalid TMDB ratings | 0 | None found. |
+| Negative budgets | 0 | None found. |
+| Negative revenue | 0 | None found. |
+| Missing critic scores | 2 | Conjuring: The Beyond and Sidelined: The QB and Me have no Rotten Tomatoes scores. Kept, but left out of the score charts. |
+| Missing audience scores | 2 | The same two movies. |
+| Zero or missing budgets | 4 | Kept; profit and ROI left blank. |
+| Zero or missing revenue | 8 | Kept; profit and ROI left blank. Most are streaming releases. |
+| Unmatched Rotten Tomatoes records | 2 | The same two movies with no scores. |
+| Unmatched Wikipedia records | 74 | Kept with blank Wikipedia columns. |
 
 
 
