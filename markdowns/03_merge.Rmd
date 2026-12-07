@@ -127,6 +127,7 @@ if (has_wiki_tmdb_id) {
 
 ```{r engineer-features}
 master_movies <- master_raw |>
+  filter(!is.na(popularity)) |>
   mutate(
     release_year = coalesce(release_year, as.integer(format(theatrical_release_date, "%Y"))),
     tmdb_audience_100 = round(vote_average * 10, 1),
