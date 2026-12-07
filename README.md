@@ -17,7 +17,7 @@ ISA 401 Final Project, Fall 2026, Team 14, Section B
 |---|---|---|
 | Seth Law | [for example: the API pulls and the merge] | [https://USERNAME.github.io/portfolio/#...] |
 | Mia DeFazio | Acquired movie data using the TMDB REST API in R. Cleaned, transformed, and validated movie characteristics and financial data. Developed Tableau visualizations examining movie ratings, popularity, production budgets, and box-office revenue. |https://defazimd.github.io/portfolio/#movie-analysis|
-| Scarlett Haynes | Rotten Tomatoes web scraping, cleaning and validation | https://haynessf-png.github.io/portfolio-2/|
+| Scarlett Haynes | Scraped, cleaned and validated Rotten Tomatoes critic and audience scores in R. Developed Tableau visualizations comparing critic and audience scores by studio, genre and release year, a summary table of the biggest and smallest score gaps, and a chart of box-office return by whether critics or audiences liked a movie more. | https://haynessf-png.github.io/portfolio-2/|
 
 Each member adds this project to their own portfolio site, in their own words, with a link
 back to this repository and the dashboard, and updates the Skills section of their portfolio
