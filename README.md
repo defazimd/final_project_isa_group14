@@ -74,7 +74,7 @@ Our project uses a base sample of 220 movies released between 2015 and 2025. The
 
 - File: `data/processed/master_movies_tableau.csv`
 - One row is: One unique movie released between 2015 and 2025.
-- Rows and columns: Pending final integration and validation.
+- Rows and columns: 220 rows (one row per movie) and 37 columns.
 
 | Column | Type | Description | Source |
 |---|---|---|---|
