@@ -51,6 +51,7 @@ Our project uses a base sample of 220 movies released between 2015 and 2025. The
 | 3. Wikipedia (API) | markdowns/01c_wiki_extraction_github.Rmd | Pulls each movie's Wikipedia "Reception" section and extracts scores like CinemaScore and Metacritic. |
 | 4. Merge | markdowns/03_merge.Rmd | Joins the three sources by TMDB ID, adds profit, ROI and score gaps, and saves `data/processed/master_movies_tableau.csv`. |
 | 5. Validate and summarize | markdowns/04_validate.Rmd | Checks for duplicates, missing IDs, out-of-range scores and failed matches, and makes summary tables. |
+| 6. Summary table | markdowns/disagreement_summary_table.Rmd | Finds the biggest and smallest average score gaps by genre, release year and studio, and saves `data/processed/disagreement_summary_table.csv` for the dashboard table. |
 
 
 ## How to Reproduce
@@ -64,10 +65,9 @@ Our project uses a base sample of 220 movies released between 2015 and 2025. The
 6. Run `isa_project_tmdb.Rmd` to acquire TMDB movie data.
 7. Run `rotten_tomatoes_scrape_and_clean.Rmd` to collect and clean critic and audience ratings.
 8. Run `01c_wiki_extraction_github.Rmd` to retrieve and process Wikipedia reception information.
-9. Run `02_clean.Rmd` to standardize the datasets.
-10. Run `03_merge.Rmd` to create the final integrated dataset.
-11. Run `04_validate.Rmd` to validate the final dataset and generate descriptive summaries.
-12. Connect the final processed CSV to Tableau to reproduce the visual analysis.
+9. Run `03_merge.Rmd` to create the final integrated dataset.
+10. (Optional) Run `disagreement_summary_table.Rmd` to create `disagreement_summary_table.csv`, the summary table of the biggest and smallest score gaps shown in the dashboard and presentation.
+11. Connect the final processed CSV to Tableau to reproduce the visual analysis.
 
 ## The Final Dataset
 
