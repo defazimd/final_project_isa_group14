@@ -116,7 +116,7 @@ Movie Selection: The project focuses on a selected sample of movies released bet
 
 Financial Data: Some movies have missing or zero budget and revenue values, limiting financial performance comparisons.
 
-Rating Data: Rotten Tomatoes ratings change over time, so the collected scores represent a snapshot of audience and critic opinions.
+Rating Data: Rotten Tomatoes ratings change over time, so the collected scores represent a snapshot of audience and critic opinions. Rotten Tomatoes' robots.txt allows its movie pages to be crawled, but its Terms of Use do not allow scraping. We only scraped the 220 movies we needed, waited 1 second between requests, and used the data only for this class project.
 
 Wikipedia Data: Some movies lack reception sections, and automated searches may retrieve incorrect movie pages.
 
