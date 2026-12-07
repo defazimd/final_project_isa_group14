@@ -1,36 +1,22 @@
-# Who's Right About the Box Office?
+# Movie Crtics vs. Audiences: Does Rating Disagreement Predict Box-Office Performance?
 
 ISA 401 Final Project, Fall 2026, Team 14, Section B
 
-<!--
-How to use this template (delete this comment block once your team is set up):
-
-1. One teammate clicks "Use this template" > "Create a new repository" on GitHub.
-   Owner: that teammate. Name: something descriptive (for example, ohio-housing-affordability).
-   Visibility: Public.
-2. That teammate opens Settings > Collaborators and adds every other team member.
-3. Every team member clones the new repository in GitHub Desktop (File > Clone repository)
-   to M:\isa401\ and opens project.Rproj in RStudio.
-4. Replace every [bracketed] placeholder below. Keep the headings: they follow the
-   Project page on Canvas, and this README is the index of your final submission.
-
-Never commit API keys. Keep them in a .Renviron file in this folder (already in .gitignore).
--->
 
 ## Submission
 
 | Item | Link |
 |---|---|
-| Dashboard (Tableau Public) | [link] |
+| Dashboard (Tableau Public) |  |
 | Recorded technical presentation | [link] |
-| This repository | [link] |
+| This repository | (https://github.com/defazimd/final_project_isa_group14)|
 
 ## Team
 
 | Member | What I built | Portfolio project entry |
 |---|---|---|
 | Seth Law | [for example: the API pulls and the merge] | [https://USERNAME.github.io/portfolio/#...] |
-| Mia DeFazio | TMDB API acquisition, data cleaning, transformation and validation |  https://defazimd.github.io/portfolio/|
+| Mia DeFazio | Acquired movie data using the TMDB REST API in R. Cleaned, transformed, and validated movie characteristics and financial data. Developed Tableau visualizations examining movie ratings, popularity, production budgets, and box-office revenue. |https://defazimd.github.io/portfolio/#movie-analysis|
 | Scarlett Haynes | Rotten Tomatoes web scraping, cleaning and validation | https://haynessf-png.github.io/portfolio-2/|
 
 Each member adds this project to their own portfolio site, in their own words, with a link
@@ -39,10 +25,10 @@ and of their `business_intelligence` README with skills they used in this projec
 
 ## The Question
 
-Where do critics and audiences disagree most (by studio, genre, or release year) and does that disagreement predict box-office performance?
-It matters because studios and viewers only review scores but critics and audiences can often disagree. So knowing where the gap is the largest and if it can predict
-box-office returns can help with marketing and release decisions. What is new is that since no existing data set explains why critics and audiences disagree, so we
-had to build one that does.
+Where do critics and audiences disagree most by studio, genre, or release year, and does that disagreement predict box-office performance?
+
+Understanding the differences between critic and audience opinions can help movie studios make more informed marketing, production, and release decisions. Our project combines movie characteristics, financial performance, critic ratings, audience ratings, and reception text to investigate these relationships.
+The novelty of our project comes from building a custom dataset using multiple real-world data sources rather than relying on an existing dataset.
 
 ## Data Sources
 
@@ -51,18 +37,20 @@ LLM extraction from text).
 
 | Source | Link | Method | One row is | Code |
 |---|---|---|---|---|
-| The Movie Database (TMDB) | https://developer.themoviedb.org/reference/discover-movie | API | One movie released in 2025 | markdowns/isa_project_tmdb.Rmd |
-| Rotten Tomatoes | https://www.rottentomatoes.com/ | Web scraping (rvest, httr2) | One movie from the TMDB list | markdowns/rotten_tomatoes_scrape_and_clean.Rmd |
-| [name] | [url] | [ ] | [ ] | [ ] |
+| The Movie Database (TMDB) | https://developer.themoviedb.org/ | REST API | One movie released between 2015 and 2025 | markdowns/isa_project_tmdb.Rmd |
+| Rotten Tomatoes | https://www.rottentomatoes.com/ | Web scraping (rvest, httr2) | One movie and its critic and audience ratings | markdowns/rotten_tomatoes_scrape_and_clean.Rmd |
+| Wikipedia | https://en.wikipedia.org/ | MediaWiki API and planned LLM extraction | One movie and its reception information | markdowns/01c_wiki_extraction_github.Rmd |
+
+Our project uses a base sample of 220 movies released between 2015 and 2025. These sources provide complementary information about movie characteristics, financial performance, critic ratings, audience ratings, and movie reception.
 
 ## Pipeline
 
 | Step | File | What it does |
 |---|---|---|
-| 1. Acquire | `markdowns/01_acquire.Rmd` | [ ] |
-| 2. Clean and transform | `markdowns/02_clean.Rmd` | [ ] |
-| 3. Merge | `markdowns/03_merge.Rmd` | [ ] |
-| 4. Validate and summarize | `markdowns/04_validate.Rmd` | [ ] |
+| 1. Acquire | `markdowns/01_acquire.Rmd` and individual acquisition files | Collects movie data through API access, web scraping, and Wikipedia reception text retrieval for LLM extraction. |
+| 2. Clean and transform | `markdowns/02_clean.Rmd` | Standardizes movie identifiers, column names, rating formats, and financial variables while addressing missing values and duplicates. |
+| 3. Merge | `markdowns/03_merge.Rmd` | Integrates the three data sources into one master dataset using consistent movie identifiers. |
+| 4. Validate and summarize | `markdowns/04_validate.Rmd` | Checks data quality, identifies failed joins and invalid values, and produces descriptive statistics. |
 
 Raw files go in `data/raw/`; the cleaned and merged files go in `data/processed/`.
 
@@ -70,27 +58,49 @@ Raw files go in `data/raw/`; the cleaned and merged files go in `data/processed/
 ## How to Reproduce
 
 1. **R Version:** R 4.6.1
-2. **Required Packages:** `tidyverse`, `httr2`, `jsonlite`, and `here`.
-3. **API Authentication:** Obtain your own TMDB API Read Access Token and create a `.Renviron` file in your home directory with the following environment variable:
+2. **Required Packages:** `tidyverse`, `httr2`, `jsonlite`, `here`, and `rvest`.
+3. Clone the team GitHub repository and open `project.Rproj` in RStudio.
+4. Create a local `.Renviron` file containing the required API credentials:
    - `TMDB_TOKEN=YOUR_TOKEN_HERE`
-4. Restart RStudio to load the environment variable.
-5. Run the TMDB acquisition R Markdown file to collect, clean, and validate the movie data.
-6. The processed dataset will be exported to `data/processed/tmdb_movies.csv`.
+5. Restart RStudio to load the environment variables.
+6. Run `isa_project_tmdb.Rmd` to acquire TMDB movie data.
+7. Run `rotten_tomatoes_scrape_and_clean.Rmd` to collect and clean critic and audience ratings.
+8. Run `01c_wiki_extraction_github.Rmd` to retrieve and process Wikipedia reception information.
+9. Run `02_clean.Rmd` to standardize the datasets.
+10. Run `03_merge.Rmd` to create the final integrated dataset.
+11. Run `04_validate.Rmd` to validate the final dataset and generate descriptive summaries.
+12. Connect the final processed CSV to Tableau to reproduce the visual analysis.
 
 ## The Final Dataset
 
 - File: `data/processed/[name].csv`
-- One row is: [ ]
-- Rows and columns: [ ]
+- One row is: One unique movie released between 2015 and 2025.
+- Rows and columns: Pending final integration and validation.
 
 | Column | Type | Description | Source |
 |---|---|---|---|
-| [ ] | [ ] | [ ] | [ ] |
+| Movie ID | Integer | Unique movie identifier | TMDB |
+| Title | Character | Movie title | TMDB |
+| Release Year | Integer | Year the movie was released | TMDB |
+| Genre | Character | Movie genre classification | TMDB |
+| Production Company | Character | Company responsible for movie production | TMDB |
+| Budget | Numeric | Movie production budget | TMDB |
+| Revenue | Numeric | Reported movie revenue | TMDB |
+| Popularity | Numeric | TMDB popularity metric | TMDB |
+| TMDB Rating | Numeric | Average TMDB user rating | TMDB |
+| Critic Score | Numeric | Rotten Tomatoes critic approval score | Rotten Tomatoes |
+| Audience Score | Numeric | Rotten Tomatoes audience score | Rotten Tomatoes |
+| Rating Gap | Numeric | Audience score minus critic score | Calculated |
+| Absolute Rating Gap | Numeric | Magnitude of critic-audience disagreement | Calculated |
 
 ## Data Issues and How We Handled Them
 API Portion: The TMDB dataset was checked for missing values, duplicate movie IDs and zero financial values. No duplicate IDs or NA values were identified. However, three movies contained zero values for budget or revenue, which may indicate unavailable financial information. These movies were retained for further analysis because their other movie characteristics remain relevant.
 
-Web Scraping Portion: Web Scraping Portion: The Rotten Tomatoes data was checked for missing scores, duplicate movies and movies not released in theaters. Two movies (Conjuring: The Beyond and Sidelined: The QB and Me) had no critic or audience score and were removed, leaving 218 movies. No duplicates were found. Seven streaming-only movies were kept but marked with released_in_theaters = FALSE so they can be left out of the box office analysis. Distributor names written in different ways (for example, "Walt Disney" and "Disney/Pixar") were grouped into one studio, and four movies whose Rotten Tomatoes web address could not be built from the title were entered by hand.
+Web Scraping Portion: The Rotten Tomatoes data was checked for missing scores, duplicate movies and movies not released in theaters. Two movies (Conjuring: The Beyond and Sidelined: The QB and Me) had no critic or audience score and were removed, leaving 218 movies. No duplicates were found. Seven streaming-only movies were kept but marked with released_in_theaters = FALSE so they can be left out of the box office analysis. Distributor names written in different ways (for example, "Walt Disney" and "Disney/Pixar") were grouped into one studio, and four movies whose Rotten Tomatoes web address could not be built from the title were entered by hand.
+
+**Wikipedia Portion:** Wikipedia reception text was retrieved for 217 of the 220 movies, resulting in a retrieval rate of 98.64%. Three movies did not have an available reception section. During preliminary validation, some Wikipedia search results were found to correspond to incorrect movies or alternate versions. These matches will be reviewed before LLM extraction and final data integration.
+
+**Data Integration:** Movie identifiers and release years will be standardized across the datasets to prevent incorrect matches. Missing observations and failed joins will be documented during final validation.
 
 ## Validation Table
 The observations that break an expected rule (impossible values, duplicates, invalid labels or
@@ -104,6 +114,12 @@ codes, failed joins). Produced in `markdowns/04_validate.Rmd`.
 
 ## Limitations
 
-API Acquisition: The dataset contains 20 popular movies released between 2021 and 2025. The number of movies varies by release year, which may limit comparisons across years.
+Movie Selection: The project focuses on a selected sample of movies released between 2015 and 2025, which may not represent the entire film industry.
 
-Web Scraping: Rotten Tomatoes scores change over time, so these values reflect when the data was collected (December 2026). Rotten Tomatoes Terms of Use limit automated data collection, so the data is used only for this class project.
+Financial Data: Some movies have missing or zero budget and revenue values, limiting financial performance comparisons.
+
+Rating Data: Rotten Tomatoes ratings change over time, so the collected scores represent a snapshot of audience and critic opinions.
+
+Wikipedia Data: Some movies lack reception sections, and automated searches may retrieve incorrect movie pages.
+
+Box-Office Performance: Factors beyond critic and audience ratings, including marketing budgets, release timing, and franchise popularity, may influence revenue.
