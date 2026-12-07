@@ -1,5 +1,6 @@
+
 ---
-title: "04 Validate and Summarize"
+title: "04 - Validate and Summarize"
 output:
   html_document:
     toc: true
@@ -8,14 +9,213 @@ output:
 
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
+library(tidyverse)
+library(here)
 ```
 
-## Validation rules
+## 1. Load the Final Dataset
 
-## Validation table
+```{r load-data}
+master_movies <- read_csv(
+  here("data", "processed", "master_movies_tableau.csv"),
+  show_col_types = FALSE
+)
 
-The rows that break each rule.
+dim(master_movies)
+glimpse(master_movies)
+```
 
-## Descriptive summaries
+## 2. Validation Rules
 
-Summary statistics, data quality checks, and exploratory charts.
+The final integrated dataset is evaluated using the following rules:
+
+- Each movie should have a unique TMDB ID.
+- Movie identifiers should not be missing.
+- Release years should fall between 2015 and 2025.
+- Rotten Tomatoes ratings should range from 0 to 100.
+- TMDB user ratings should range from 0 to 10.
+- Production budgets and revenue should not be negative.
+- Missing financial information and unmatched source records should be documented.
+
+## 3. Validation Table
+
+```{r validation-table}
+validation_table <- tibble(
+  Rule = c(
+    "Duplicate movie IDs",
+    "Missing movie IDs",
+    "Missing release years",
+    "Invalid release years",
+    "Invalid critic scores",
+    "Invalid audience scores",
+    "Invalid TMDB ratings",
+    "Negative budgets",
+    "Negative revenue",
+    "Missing critic scores",
+    "Missing audience scores",
+    "Zero or missing budgets",
+    "Zero or missing revenue",
+    "Unmatched Rotten Tomatoes records",
+    "Unmatched Wikipedia records"
+  ),
+  
+  Rows = c(
+    sum(duplicated(master_movies$tmdb_id)),
+    sum(is.na(master_movies$tmdb_id)),
+    sum(is.na(master_movies$release_year)),
+    sum(master_movies$release_year < 2015 |
+        master_movies$release_year > 2025, na.rm = TRUE),
+    sum(master_movies$critic_score < 0 |
+        master_movies$critic_score > 100, na.rm = TRUE),
+    sum(master_movies$audience_score < 0 |
+        master_movies$audience_score > 100, na.rm = TRUE),
+    sum(master_movies$vote_average < 0 |
+        master_movies$vote_average > 10, na.rm = TRUE),
+    sum(master_movies$budget < 0, na.rm = TRUE),
+    sum(master_movies$revenue < 0, na.rm = TRUE),
+    sum(is.na(master_movies$critic_score)),
+    sum(is.na(master_movies$audience_score)),
+    sum(is.na(master_movies$budget) |
+        master_movies$budget == 0),
+    sum(is.na(master_movies$revenue) |
+        master_movies$revenue == 0),
+    sum(master_movies$in_rt == FALSE, na.rm = TRUE),
+    sum(master_movies$in_wiki == FALSE, na.rm = TRUE)
+  )
+)
+
+knitr::kable(validation_table)
+```
+
+## 4. Data Source Coverage
+
+```{r source-coverage}
+source_coverage <- master_movies |>
+  summarise(
+    Total_Movies = n(),
+    TMDB = sum(in_tmdb, na.rm = TRUE),
+    Rotten_Tomatoes = sum(in_rt, na.rm = TRUE),
+    Wikipedia = sum(in_wiki, na.rm = TRUE),
+    All_Three_Sources = sum(
+      in_tmdb & in_rt & in_wiki,
+      na.rm = TRUE
+    )
+  )
+
+knitr::kable(source_coverage)
+```
+
+## 5. Missing Values
+
+```{r missing-values}
+missing_values <- master_movies |>
+  summarise(across(everything(), ~ sum(is.na(.)))) |>
+  pivot_longer(
+    everything(),
+    names_to = "Variable",
+    values_to = "Missing_Values"
+  ) |>
+  arrange(desc(Missing_Values))
+
+knitr::kable(missing_values)
+```
+
+## 6. Descriptive Statistics
+
+```{r descriptive-statistics}
+summary_statistics <- master_movies |>
+  summarise(
+    Total_Movies = n(),
+    Average_Critic_Score = mean(critic_score, na.rm = TRUE),
+    Average_Audience_Score = mean(audience_score, na.rm = TRUE),
+    Average_Rating_Gap = mean(
+      audience_score - critic_score,
+      na.rm = TRUE
+    ),
+    Average_Absolute_Gap = mean(
+      abs(audience_score - critic_score),
+      na.rm = TRUE
+    ),
+    Average_TMDB_Rating = mean(vote_average, na.rm = TRUE),
+    Median_Budget = median(budget[budget > 0], na.rm = TRUE),
+    Median_Revenue = median(revenue[revenue > 0], na.rm = TRUE)
+  )
+
+knitr::kable(t(summary_statistics), digits = 2)
+```
+
+## 7. Rating Disagreement by Release Year
+
+```{r rating-gap-by-year}
+year_summary <- master_movies |>
+  filter(
+    !is.na(critic_score),
+    !is.na(audience_score),
+    !is.na(release_year)
+  ) |>
+  group_by(release_year) |>
+  summarise(
+    Movies = n(),
+    Average_Critic_Score = mean(critic_score),
+    Average_Audience_Score = mean(audience_score),
+    Average_Absolute_Gap = mean(
+      abs(audience_score - critic_score)
+    ),
+    .groups = "drop"
+  )
+
+knitr::kable(year_summary, digits = 2)
+```
+
+## 8. Exploratory Visualizations
+
+### Critic vs. Audience Ratings
+
+```{r critic-audience-chart}
+master_movies |>
+  filter(!is.na(critic_score), !is.na(audience_score)) |>
+  ggplot(aes(x = critic_score, y = audience_score)) +
+  geom_point(alpha = 0.6, color = "steelblue") +
+  geom_abline(
+    intercept = 0,
+    slope = 1,
+    linetype = "dashed"
+  ) +
+  labs(
+    title = "Critic vs. Audience Ratings",
+    x = "Critic Score",
+    y = "Audience Score"
+  ) +
+  theme_minimal()
+```
+
+### Budget vs. Revenue
+
+```{r financial-chart}
+master_movies |>
+  filter(budget > 0, revenue > 0) |>
+  ggplot(aes(x = budget, y = revenue)) +
+  geom_point(alpha = 0.6, color = "steelblue") +
+  labs(
+    title = "Movie Budget vs. Revenue",
+    x = "Production Budget",
+    y = "Box-Office Revenue"
+  ) +
+  theme_minimal()
+```
+
+## 9. Data Quality and Limitations
+
+The master dataset uses the original TMDB movie sample as
+the basis for integration. Unmatched Wikipedia-only records
+were excluded to maintain a consistent movie sample.
+
+Missing source information is retained as missing values
+rather than treated as zero. Movies with unavailable financial
+information are excluded from relevant financial comparisons.
+
+Wikipedia record matches require manual verification because
+automated searches may retrieve incorrect movie pages.
+
+The validation results document the coverage and quality of
+the integrated dataset before further analysis in Tableau.
