@@ -1,0 +1,106 @@
+---
+title: "Disagreement Summary Table"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(message = FALSE, warning = FALSE)
+```
+
+This file makes `disagreement_summary_table.csv`, the table on the dashboard that answers
+"Where do critics and audiences disagree most?" For genre, release year and studio, it finds
+the group with the biggest and smallest average gap between critic and audience scores,
+and the spread between them.
+
+It uses the same rules as the Tableau charts:
+
+- **Gap** = the absolute difference between the audience score and the critic score.
+- **Genre** = each movie's first-listed genre in the TMDB data. Only genres with at least 5 movies are kept.
+- **Release year** = the year from the TMDB release date.
+- **Studio** = the 5 studios with the most movies.
+
+```{r packages}
+library(tidyverse)
+
+rt_file     <- "rotten_tomatoes_scrape.csv"      # from rotten_tomatoes_scrape_and_clean.Rmd
+tmdb_file   <- "tmdb_movies.csv"                 # Mia's TMDB API output
+output_file <- "disagreement_summary_table.csv"  # what this file creates
+```
+
+## Step 1: Load and join the data
+
+```{r load}
+rt   <- read_csv(rt_file)
+tmdb <- read_csv(tmdb_file)
+
+movies <- rt |>
+  left_join(tmdb |> select(id, release_date, genres), by = c("tmdb_id" = "id")) |>
+  mutate(
+    release_year = as.integer(substr(release_date, 1, 4)),
+    genre        = str_trim(str_extract(genres, "^[^,]+"))  # first-listed genre
+  )
+```
+
+## Step 2: Average gap for each group
+
+```{r gaps}
+genre_gaps <- movies |>
+  group_by(group = genre) |>
+  summarise(movies = n(), avg_gap = mean(absolute_gap)) |>
+  filter(movies >= 5)
+
+year_gaps <- movies |>
+  group_by(group = as.character(release_year)) |>
+  summarise(movies = n(), avg_gap = mean(absolute_gap))
+
+top_studios <- movies |>
+  filter(!is.na(studio)) |>
+  count(studio, sort = TRUE) |>
+  slice_head(n = 5) |>
+  pull(studio)
+
+studio_gaps <- movies |>
+  filter(studio %in% top_studios) |>
+  group_by(group = studio) |>
+  summarise(movies = n(), avg_gap = mean(absolute_gap))
+```
+
+## Step 3: Build the summary table
+
+```{r summary}
+# Rounds to 1 decimal the same way Tableau does (9.45 becomes 9.5)
+one_decimal <- function(x) sprintf("%.1f", floor(x * 10 + 0.5) / 10)
+
+make_rows <- function(gaps, label) {
+  biggest  <- slice_max(gaps, avg_gap, n = 1, with_ties = FALSE)
+  smallest <- slice_min(gaps, avg_gap, n = 1, with_ties = FALSE)
+
+  tibble(
+    `Grouped By` = label,
+    Column = c("Biggest gap", "Smallest gap", "Spread (biggest - smallest)"),
+    Value  = c(
+      paste0(biggest$group,  " (", one_decimal(biggest$avg_gap),  ")"),
+      paste0(smallest$group, " (", one_decimal(smallest$avg_gap), ")"),
+      paste0(one_decimal(biggest$avg_gap - smallest$avg_gap), " points")
+    )
+  )
+}
+
+summary_table <- bind_rows(
+  make_rows(genre_gaps,  "Genre"),
+  make_rows(year_gaps,   "Release year"),
+  make_rows(studio_gaps, "Studio")
+)
+
+write_csv(summary_table, output_file)
+```
+
+## Step 4: Check the results
+
+```{r check}
+summary_table
+
+genre_gaps  |> arrange(desc(avg_gap))
+year_gaps   |> arrange(group)
+studio_gaps |> arrange(desc(avg_gap))
+```
