@@ -46,11 +46,11 @@ Our project uses a base sample of 220 movies released between 2015 and 2025. The
 
 | Step | File | What it does |
 |---|---|---|
-| 1. Acquire | Acquisition R Markdown files | Collects movie data from TMDB, Rotten Tomatoes and Wikipedia. |
-| 2. Clean and transform | Cleaning R Markdown files | Standardizes movie identifiers, cleans variables and handles missing information. |
-| 3. Merge | markdowns/03_merge.Rmd | Combines all three data sources and creates analytical variables for Tableau. |
-| 4. Validate and summarize | markdowns/04_validate.Rmd | Checks data quality, missing values, duplicate records and generates descriptive statistics. |
-Raw files go in `data/raw/`; the cleaned and merged files go in `data/processed/`.
+| 1. TMDB (API) | markdowns/isa_project_tmdb.Rmd | Pulls 220 movies (20 per year, 2015–2025) from the TMDB API and saves `data/processed/tmdb_movies.csv`. |
+| 2. Rotten Tomatoes (web scraping) | markdowns/rotten_tomatoes_scrape_and_clean.Rmd | Scrapes critic and audience scores for the same 220 movies and saves `data/processed/rotten_tomatoes_scrape.csv` (218 movies with both scores). |
+| 3. Wikipedia (API) | markdowns/01c_wiki_extraction_github.Rmd | Pulls each movie's Wikipedia "Reception" section and extracts scores like CinemaScore and Metacritic. |
+| 4. Merge | markdowns/03_merge.Rmd | Joins the three sources by TMDB ID, adds profit, ROI and score gaps, and saves `data/processed/master_movies_tableau.csv`. |
+| 5. Validate and summarize | markdowns/04_validate.Rmd | Checks for duplicates, missing IDs, out-of-range scores and failed matches, and makes summary tables. |
 
 
 ## How to Reproduce
