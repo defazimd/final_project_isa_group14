@@ -65,8 +65,8 @@ Our project uses a base sample of 220 movies released between 2015 and 2025. The
 6. Run `isa_project_tmdb.Rmd` to acquire TMDB movie data.
 7. Run `rotten_tomatoes_scrape_and_clean.Rmd` to collect and clean critic and audience ratings.
 8. Run `01c_wiki_extraction_github.Rmd` to retrieve and process Wikipedia reception information.
-9. Run `04_validate.Rmd` to validate the final dataset and generate descriptive summaries.
-10. Run `03_merge.Rmd` to create the final integrated dataset.
+9. Run `03_merge.Rmd` to create the final integrated dataset.
+10. Run `04_validate.Rmd` to validate the final dataset and generate descriptive summaries.
 11. (Optional) Run `disagreement_summary_table.Rmd` to create `disagreement_summary_table.csv`, the summary table of the biggest and smallest score gaps shown in the dashboard and presentation.
 12. Connect the final processed CSV to Tableau to reproduce the visual analysis.
 
