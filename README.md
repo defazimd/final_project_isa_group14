@@ -1,4 +1,4 @@
-# Movie Crtics vs. Audiences: Does Rating Disagreement Predict Box-Office Performance?
+# Movie Critics vs. Audiences: Does Rating Disagreement Predict Box-Office Performance?
 
 ISA 401 Final Project, Fall 2026, Team 14, Section B
 
@@ -37,21 +37,19 @@ LLM extraction from text).
 
 | Source | Link | Method | One row is | Code |
 |---|---|---|---|---|
-| The Movie Database (TMDB) | https://developer.themoviedb.org/ | REST API | One movie released between 2015 and 2025 | markdowns/isa_project_tmdb.Rmd |
-| Rotten Tomatoes | https://www.rottentomatoes.com/ | Web scraping (rvest, httr2) | One movie and its critic and audience ratings | markdowns/rotten_tomatoes_scrape_and_clean.Rmd |
-| Wikipedia | https://en.wikipedia.org/ | MediaWiki API and planned LLM extraction | One movie and its reception information | markdowns/01c_wiki_extraction_github.Rmd |
-
+| The Movie Database (TMDB) | https://developer.themoviedb.org/ | API | One movie released between 2015 and 2025 | markdowns/isa_project_tmdb.Rmd |
+| Rotten Tomatoes | https://www.rottentomatoes.com/ | Web scraping | One movie from the TMDB list | markdowns/rotten_tomatoes_scrape_and_clean.Rmd |
+| Wikipedia | https://www.wikipedia.org/ | Text extraction | Movie reception information | markdowns/01c_wiki_extraction_github.Rmd |
 Our project uses a base sample of 220 movies released between 2015 and 2025. These sources provide complementary information about movie characteristics, financial performance, critic ratings, audience ratings, and movie reception.
 
 ## Pipeline
 
 | Step | File | What it does |
 |---|---|---|
-| 1. Acquire | `markdowns/01_acquire.Rmd` and individual acquisition files | Collects movie data through API access, web scraping, and Wikipedia reception text retrieval for LLM extraction. |
-| 2. Clean and transform | `markdowns/02_clean.Rmd` | Standardizes movie identifiers, column names, rating formats, and financial variables while addressing missing values and duplicates. |
-| 3. Merge | `markdowns/03_merge.Rmd` | Integrates the three data sources into one master dataset using consistent movie identifiers. |
-| 4. Validate and summarize | `markdowns/04_validate.Rmd` | Checks data quality, identifies failed joins and invalid values, and produces descriptive statistics. |
-
+| 1. Acquire | Acquisition R Markdown files | Collects movie data from TMDB, Rotten Tomatoes and Wikipedia. |
+| 2. Clean and transform | Cleaning R Markdown files | Standardizes movie identifiers, cleans variables and handles missing information. |
+| 3. Merge | markdowns/03_merge.Rmd | Combines all three data sources and creates analytical variables for Tableau. |
+| 4. Validate and summarize | markdowns/04_validate.Rmd | Checks data quality, missing values, duplicate records and generates descriptive statistics. |
 Raw files go in `data/raw/`; the cleaned and merged files go in `data/processed/`.
 
 
@@ -73,7 +71,7 @@ Raw files go in `data/raw/`; the cleaned and merged files go in `data/processed/
 
 ## The Final Dataset
 
-- File: `data/processed/[name].csv`
+- File: `data/processed/master_movies_tableau.csv`
 - One row is: One unique movie released between 2015 and 2025.
 - Rows and columns: Pending final integration and validation.
 
