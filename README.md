@@ -7,7 +7,7 @@ ISA 401 Final Project, Fall 2026, Team 14, Section B
 
 | Item | Link |
 |---|---|
-| Dashboard (Tableau Public) |  |
+| Dashboard (Tableau Public) | https://public.tableau.com/app/profile/mia.defazio/viz/ISA401_Group14_Final_Storyboard/MovieCriticsvs_Audiences-FinalStoryboard |
 | Recorded technical presentation | [link] |
 | This repository | (https://github.com/defazimd/final_project_isa_group14)|
 
