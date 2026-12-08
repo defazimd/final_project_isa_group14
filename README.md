@@ -40,7 +40,7 @@ LLM extraction from text).
 | The Movie Database (TMDB) | https://developer.themoviedb.org/ | API | One movie released between 2015 and 2025 | markdowns/isa_project_tmdb.Rmd |
 | Rotten Tomatoes | https://www.rottentomatoes.com/ | Web scraping | One movie from the TMDB list | markdowns/rotten_tomatoes_scrape_and_clean.Rmd |
 | Wikipedia | https://www.wikipedia.org/ | Text extraction | Movie reception information | markdowns/01c_wiki_extraction_github.Rmd |
-Our project uses a base sample of 220 movies released between 2015 and 2025. These sources provide complementary information about movie characteristics, financial performance, critic ratings, audience ratings, and movie reception.
+
 
 ## Pipeline
 
