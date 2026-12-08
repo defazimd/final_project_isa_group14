@@ -1,0 +1,176 @@
+---
+title: "03 - Master Dataset Merge & Tableau Export"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    number_sections: true
+    code_download: true
+    code_folding: show
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
+library(tidyverse)
+```
+
+## 1. Load All Three Datasets Using Exact GitHub Repo Paths
+Loads `tmdb_movies.csv` and `rotten_tomatoes_scrape.csv` directly from `data/processed/` in your GitHub repo (`defazimd/final_project_isa_group14`), and loads `reception_clean_220.csv` from your local `data/clean/` (or `data/processed/` / GitHub) folder.
+
+```{r load-datasets}
+repo_base <- "https://raw.githubusercontent.com/defazimd/final_project_isa_group14/main"
+
+load_repo_csv <- function(candidate_paths) {
+  for (p in candidate_paths) {
+    # Check current working directory and parent directory (in case Rmd is knitted inside markdowns/)
+    for (prefix in c("", "../")) {
+      local_p <- paste0(prefix, p)
+      if (file.exists(local_p)) {
+        message("Loaded local file: ", local_p)
+        return(read_csv(local_p, show_col_types = FALSE))
+      }
+    }
+    url <- paste0(repo_base, "/", p)
+    res <- tryCatch(read_csv(url, show_col_types = FALSE), error = function(e) NULL)
+    if (!is.null(res)) {
+      message("Loaded GitHub raw file: ", url)
+      return(res)
+    }
+  }
+  stop("Could not find file in any expected repo location: ", paste(candidate_paths, collapse = ", "))
+}
+
+# 1. Mia's TMDB API dataset (located at data/processed/tmdb_movies.csv)
+tmdb_df <- load_repo_csv(c(
+  "data/processed/tmdb_movies.csv",
+  "tmdb_movies.csv"
+))
+
+# 2. Scarlett's Rotten Tomatoes dataset (located at data/processed/rotten_tomatoes_scrape.csv)
+rt_df <- load_repo_csv(c(
+  "data/processed/rotten_tomatoes_scrape.csv",
+  "rotten_tomatoes_scrape.csv"
+))
+
+# 3. Seth's Wikipedia Reception extracted dataset (saved locally to data/clean/reception_clean_220.csv)
+wiki_df <- load_repo_csv(c(
+  "data/processed/extracted_dataset.csv",
+  "extracted_dataset.csv"
+))
+
+cat(
+  "Row counts -> TMDB:", nrow(tmdb_df),
+  "| Rotten Tomatoes:", nrow(rt_df),
+  "| Wikipedia Reception:", nrow(wiki_df), "\n"
+)
+```
+
+## 2. Standardize Join Keys & Deduplicate
+Aligns `tmdb_id` (`id` in `tmdb_movies.csv`, `tmdb_id` in `rotten_tomatoes_scrape.csv`, and `tmdb_id` or `title_clean + year` in `reception_clean_220.csv`).
+
+```{r standardize-keys}
+# Standardize TMDB table (Mia's file uses `id`)
+tmdb_clean <- tmdb_df |>
+  rename(tmdb_id = any_of("id")) |>
+  mutate(
+    tmdb_id      = as.integer(tmdb_id),
+    release_year = as.integer(substr(release_date, 1, 4)),
+    title_clean  = str_to_lower(str_trim(title))
+  ) |>
+  distinct(tmdb_id, .keep_all = TRUE)
+
+# Standardize Rotten Tomatoes table (Scarlett's file uses `tmdb_id`)
+rt_clean <- rt_df |>
+  mutate(
+    tmdb_id     = as.integer(tmdb_id),
+    title_clean = str_to_lower(str_trim(title))
+  ) |>
+  distinct(tmdb_id, .keep_all = TRUE) |>
+  select(-any_of("title"))
+
+# Standardize Wikipedia Reception table
+wiki_clean <- wiki_df |>
+  rename(tmdb_id = any_of("id")) |>
+  mutate(
+    tmdb_id      = if ("tmdb_id" %in% names(wiki_df)) as.integer(tmdb_id) else NA_integer_,
+    release_year = as.integer(year),
+    title_clean  = str_to_lower(str_trim(title))
+  )
+```
+
+## 3. Merge All Three Sources into One Master Dataset
+
+```{r merge-datasets}
+has_wiki_tmdb_id <- "tmdb_id" %in% names(wiki_clean) && sum(!is.na(wiki_clean$tmdb_id)) > 0
+
+if (has_wiki_tmdb_id) {
+  wiki_dedup <- wiki_clean |>
+    distinct(tmdb_id, .keep_all = TRUE) |>
+    select(-any_of(c("title", "title_clean", "year", "release_year", "release_date")))
+  
+  master_raw <- tmdb_clean |>
+    full_join(rt_clean |> select(-any_of("title_clean")), by = "tmdb_id") |>
+    full_join(wiki_dedup, by = "tmdb_id")
+} else {
+  wiki_dedup <- wiki_clean |>
+    distinct(title_clean, release_year, .keep_all = TRUE) |>
+    select(-any_of(c("tmdb_id", "title", "year", "release_date")))
+  
+  master_raw <- tmdb_clean |>
+    full_join(rt_clean |> select(-any_of("title_clean")), by = "tmdb_id") |>
+    full_join(wiki_dedup, by = c("title_clean", "release_year"))
+}
+```
+
+## 4. Create Cross-Source Metrics & Clean Columns for Tableau
+
+```{r engineer-features}
+master_movies <- master_raw |>
+  mutate(
+    release_year = coalesce(release_year, as.integer(format(theatrical_release_date, "%Y"))),
+    tmdb_audience_100 = round(vote_average * 10, 1),
+    rt_audience_minus_critic = signed_gap,
+    tmdb_audience_minus_rt_critic = tmdb_audience_100 - critic_score,
+    profit = if_else(budget > 0 & revenue > 0, revenue - budget, NA_real_),
+    roi    = if_else(budget > 0 & revenue > 0, round((revenue - budget) / budget, 2), NA_real_),
+    in_tmdb = !is.na(popularity),
+    in_rt   = !is.na(critic_score),
+    in_wiki = !is.na(wiki_status)
+  ) |>
+  select(-any_of("title_clean"))
+
+glimpse(master_movies)
+```
+
+## 5. Validation Report & Master CSV Export (`data/processed/master_movies_tableau.csv`)
+
+```{r validate-and-export}
+validation_report <- tibble(
+  check = c(
+    "Total rows in master dataset",
+    "Duplicate tmdb_id rows",
+    "Present in TMDB API",
+    "Present in Rotten Tomatoes Scrape",
+    "Present in Wikipedia Reception Extraction",
+    "Matched across ALL 3 sources"
+  ),
+  count = c(
+    nrow(master_movies),
+    sum(duplicated(na.omit(master_movies$tmdb_id))),
+    sum(master_movies$in_tmdb, na.rm = TRUE),
+    sum(master_movies$in_rt, na.rm = TRUE),
+    sum(master_movies$in_wiki, na.rm = TRUE),
+    sum(master_movies$in_tmdb & master_movies$in_rt & master_movies$in_wiki, na.rm = TRUE)
+  )
+)
+
+print(validation_report)
+
+# Save into data/processed/ to match your GitHub repo structure
+out_dir <- if (dir.exists("../data/processed")) "../data/processed" else "data/processed"
+dir.create(out_dir, showWarnings = FALSE, recursive = TRUE)
+
+write_csv(master_movies, file.path(out_dir, "master_movies_tableau.csv"), na = "")
+```
+
+
