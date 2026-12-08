@@ -15,7 +15,7 @@ ISA 401 Final Project, Fall 2026, Team 14, Section B
 
 | Member | What I built | Portfolio project entry |
 |---|---|---|
-| Seth Law | [for example: the API pulls and the merge] | [https://USERNAME.github.io/portfolio/#...] |
+| Seth Law | Pulled movie review summaries from Wikipedia in R and organized key details like Rotten Tomatoes percentages, CinemaScore grades, and critic-audience disagreements into spreadsheet columns. Built and validated the merged tables combining the TMDB API, Rotten Tomatoes web-scraped, and Wikipedia extraction datasets into one dataset. |https://sethl49.github.io/portfolio/|
 | Mia DeFazio | Acquired movie data using the TMDB REST API in R. Cleaned, transformed, and validated movie characteristics and financial data. Developed Tableau visualizations examining movie ratings, popularity, production budgets, and box-office revenue. |https://defazimd.github.io/portfolio/#movie-analysis|
 | Scarlett Haynes | Scraped, cleaned and validated Rotten Tomatoes critic and audience scores in R. Developed Tableau visualizations comparing critic and audience scores by studio, genre and release year, a summary table of the biggest and smallest score gaps, and a chart of box-office return by whether critics or audiences liked a movie more. | https://haynessf-png.github.io/portfolio-2/|
 
